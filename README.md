@@ -57,3 +57,7 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+=======
+# NusantaraFunds
+Sistem manajemen rumah makan tradisional seperti Ampera, ada modul stok bahan, pendatan, pengeluaran, dan rekap keuangan.
+>>>>>>> 6d125cf0e2a459698c6a4c7b631b1ac83c1ae8a2
