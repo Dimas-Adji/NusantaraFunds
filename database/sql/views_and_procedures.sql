@@ -1,0 +1,2 @@
+-- Views & stored procedures from legacy nusantarafunds schema
+-- TODO: populate with CREATE VIEW / CREATE PROCEDURE statements extracted from nusantarafunds.sql
