@@ -34,9 +34,7 @@ class PendapatanIndexController extends Controller
             ];
         }
 
-        $incomeSourcesCount = Pendapatan::whereNotNull('sumber_pendapatan')
-            ->distinct('sumber_pendapatan')
-            ->count('sumber_pendapatan');
+        $incomeCategoriesCount = KategoriPendapatan::count();
 
         $incomeCategories = KategoriPendapatan::orderBy('nama_kategori')->get();
 
@@ -94,7 +92,7 @@ class PendapatanIndexController extends Controller
                 'success' => true,
                 'data' => [
                     'rows' => view('manajer.pendapatan.partials.table-rows', compact('pendapatanList'))->render(),
-                    'pagination' => (string) $pendapatanList->links(),
+                    'pagination' => $pendapatanList->links('pagination::custom')->toHtml(),
                 ],
             ]);
         }
@@ -107,7 +105,7 @@ class PendapatanIndexController extends Controller
             'endDate',
             'currentDate',
             'period',
-            'incomeSourcesCount',
+            'incomeCategoriesCount',
             'incomeCategories',
             'categoryFilter'
         ));

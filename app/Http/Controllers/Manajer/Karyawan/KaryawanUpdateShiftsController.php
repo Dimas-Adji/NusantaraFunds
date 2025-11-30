@@ -7,6 +7,8 @@ use App\Models\Karyawan;
 use App\Models\ShiftKaryawan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class KaryawanUpdateShiftsController extends Controller
 {
@@ -55,7 +57,20 @@ class KaryawanUpdateShiftsController extends Controller
 
         $allSelectedShiftIds = array_values(array_unique($allSelectedShiftIds));
 
-        $karyawan->shifts()->sync($allSelectedShiftIds);
+        // Prepare pivot data with required tanggal and manager info
+        $pivotData = [];
+        $user = $request->user();
+        $today = Carbon::now()->toDateString();
+        
+        foreach ($allSelectedShiftIds as $shiftId) {
+            $pivotData[$shiftId] = [
+                'tanggal' => $today,
+                'id_manajer_input' => $user?->id_user,
+                'id_manajer_update' => null,
+            ];
+        }
+
+        $karyawan->shifts()->sync($pivotData);
 
         return redirect()
             ->route('manajer.karyawan.show', $karyawan)

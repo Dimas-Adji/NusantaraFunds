@@ -108,6 +108,10 @@
                     </div>
                 </div>
             </div>
+            
+            <div class="card-footer bg-white border-0 py-3">
+                {{ $categories->links('pagination::custom') }}
+            </div>
         </div>
     </div>
 

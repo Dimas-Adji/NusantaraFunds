@@ -13,7 +13,7 @@
                 <h4 class="mb-0">
                     <i class="fas fa-edit me-2"></i>Edit Keterangan Pembelian
                 </h4>
-                <a href="{{ route('manajer.pembelian-bahan.show', $pembelian) }}" class="btn btn-outline-secondary">
+                <a href="{{ auth()->user()->role === 'owner' ? route('owner.pembelian-bahan.show', $pembelian) : route('manajer.pembelian-bahan.show', $pembelian) }}" class="btn btn-outline-secondary">
                     <i class="fas fa-arrow-left me-1"></i> Kembali ke Detail
                 </a>
             </div>
@@ -59,8 +59,9 @@
                     </div>
 
                     <div class="d-flex justify-content-end mt-3">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save me-1"></i>Simpan Perubahan
+                        <button type="submit" id="saveButton" class="btn text-white border-0 shadow-sm px-4 py-2" disabled
+                                style="background: linear-gradient(135deg, #f1c40f 0%, #d68910 100%); border-radius: 8px; font-weight: 500;">
+                            <i class="fas fa-save me-2"></i>Simpan Perubahan
                         </button>
                     </div>
                 </form>
@@ -72,10 +73,43 @@
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const form = document.getElementById('pembelianBahanEditForm');
+                const saveButton = document.getElementById('saveButton');
+                const keteranganTextarea = form.querySelector('textarea[name="keterangan"]');
+                const fotoBuktiInput = form.querySelector('input[name="foto_bukti"]');
 
-                if (!form) {
+                if (!form || !saveButton) {
                     return;
                 }
+
+                // Simpan nilai awal
+                const originalValues = {
+                    keterangan: keteranganTextarea.value.trim(),
+                    foto_bukti: null // File input tidak bisa dibaca nilainya
+                };
+
+                // Fungsi untuk mengecek ada perubahan atau tidak
+                function checkForChanges() {
+                    const keteranganChanged = keteranganTextarea.value.trim() !== originalValues.keterangan;
+                    const fotoChanged = fotoBuktiInput.files.length > 0;
+                    
+                    const hasChanges = keteranganChanged || fotoChanged;
+                    
+                    // Enable/disable button berdasarkan ada/tidaknya perubahan
+                    saveButton.disabled = !hasChanges;
+                    
+                    // Update button opacity untuk visual feedback
+                    if (hasChanges) {
+                        saveButton.style.opacity = '1';
+                        saveButton.style.cursor = 'pointer';
+                    } else {
+                        saveButton.style.opacity = '0.6';
+                        saveButton.style.cursor = 'not-allowed';
+                    }
+                }
+
+                // Event listener untuk deteksi perubahan
+                keteranganTextarea.addEventListener('input', checkForChanges);
+                fotoBuktiInput.addEventListener('change', checkForChanges);
 
                 form.addEventListener('submit', function (e) {
                     if (form.dataset.confirmed === 'true') {
@@ -107,6 +141,9 @@
                         doSubmit();
                     }
                 });
+
+                // Initialize button state
+                checkForChanges();
             });
         </script>
     @endpush

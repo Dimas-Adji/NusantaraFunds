@@ -23,12 +23,10 @@ class Pendapatan extends Model
 
     protected $fillable = [
         'id_pendapatan',
-        'id_transaksi_detail',
         'id_kategori',
         'sumber_pendapatan',
         'jumlah_pendapatan',
         'keterangan',
-        'foto_bukti',
         'tanggal_pendapatan',
         'id_manajer_input',
         'id_manajer_update',
@@ -54,19 +52,6 @@ class Pendapatan extends Model
     public function kategori(): BelongsTo
     {
         return $this->belongsTo(KategoriPendapatan::class, 'id_kategori', 'id_kategori');
-    }
-
-    public function getFotoBuktiUrlAttribute(): ?string
-    {
-        if (!$this->foto_bukti) {
-            return null;
-        }
-
-        if (Storage::disk('public')->exists('pendapatan/' . $this->foto_bukti)) {
-            return Storage::url('pendapatan/' . $this->foto_bukti);
-        }
-
-        return asset('uploads/pendapatan/' . $this->foto_bukti);
     }
 
     public function getRouteKeyName(): string

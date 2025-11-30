@@ -10,7 +10,7 @@
 @section('content')
     <div class="container-fluid">
         <div class="row mb-3 summary-cards">
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -23,7 +23,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.1s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -36,7 +36,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.2s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.3s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -63,7 +63,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
             <div class="card-header bg-white py-3">
                 <div class="row align-items-center g-3">
                     <div class="col-12 d-flex justify-content-between align-items-center mb-2 mb-md-0">
@@ -72,8 +72,11 @@
                         </h5>
                         @unless($isOwner)
                             <div class="d-flex gap-2">
-                                <a href="{{ route('manajer.stok-harian', ['tanggal' => now()->toDateString()]) }}" class="btn btn-outline-primary">
+                                <a href="{{ route('manajer.stok-harian.index', ['tanggal' => now()->toDateString()]) }}" class="btn btn-outline-primary">
                                     <i class="fas fa-clipboard-list me-2"></i>Input Stok Harian
+                                </a>
+                                <a href="{{ route('manajer.stok-rekonsiliasi') }}" class="btn btn-outline-info">
+                                    <i class="fas fa-balance-scale me-2"></i>Rekonsiliasi Stok
                                 </a>
                                 <a href="{{ route('manajer.bahan-baku.create') }}" class="btn btn-success">
                                     <i class="fas fa-plus-circle me-2"></i>Tambah Bahan
@@ -84,23 +87,28 @@
 
                     <div class="col-12">
                         <form method="GET" id="stokBahanSearchForm" class="row g-2">
-                            <div class="col-md-8 col-lg-9">
+                            <div class="col-md-5 col-lg-6">
                                 <div class="input-group position-relative">
-                                    <input type="text" name="search"
+                                    <input type="text" name="search" id="stokBahanSearchInput"
                                            class="form-control border-primary rounded-pill"
                                            style="padding: 10px;"
                                            placeholder="Cari bahan (nama / keterangan)..."
                                            value="{{ $search ?? '' }}">
+                                    <button class="position-absolute end-0 top-50 translate-middle-y"
+                                            style="margin-right: 45px; width: 35px; height: 35px; z-index: 10; padding: 2px; display: none; background: none; border: none; color: #6c757d; font-size: 16px;"
+                                            type="button" id="stokBahanClearSearchButton" title="Hapus pencarian">
+                                        ×
+                                    </button>
                                     <button class="btn btn-primary rounded-circle position-absolute end-0 top-50 translate-middle-y"
                                             style="margin-right: 5px; width: 35px; height: 35px; z-index: 10; padding: 2px;"
-                                            type="submit">
+                                            type="submit" id="stokBahanSearchButton">
                                         <i class="fas fa-search"></i>
                                     </button>
                                 </div>
                             </div>
 
                             <div class="col-md-4 col-lg-3">
-                                <select name="satuan" class="form-select border-primary rounded-pill">
+                                <select name="satuan" id="stokBahanSatuanFilter" class="form-select border-primary rounded-pill">
                                     <option value="">Semua Satuan</option>
                                     @foreach($satuanOptions ?? [] as $satuan)
                                         <option value="{{ $satuan }}" @selected(($satuanFilter ?? '') === $satuan)>
@@ -109,6 +117,7 @@
                                     @endforeach
                                 </select>
                             </div>
+                            
                         </form>
                     </div>
                 </div>
@@ -134,10 +143,8 @@
                 </div>
             </div>
 
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex justify-content-end" id="bahanPaginationContainer">
-                    {{ $bahanList->links() }}
-                </div>
+            <div class="card-footer bg-white border-0 py-3" id="bahanPaginationContainer">
+                {{ $bahanList->links('pagination::custom') }}
             </div>
         </div>
     </div>
@@ -147,11 +154,14 @@
         document.addEventListener('DOMContentLoaded', function () {
             const totalBahanEl = document.getElementById('totalBahanValue');
             const totalStokEl = document.getElementById('totalStokValue');
-            const totalStokSisaEl = document.getElementById('totalStokSisaKemarinValue');
+            const stokMenipisCountEl = document.getElementById('stokMenipisCountValue');
+            const stokHabisCountEl = document.getElementById('stokHabisCountValue');
 
             const listSearchForm = document.getElementById('stokBahanSearchForm');
             const bahanTableBody = document.getElementById('bahanTableBody');
             const paginationContainer = document.getElementById('bahanPaginationContainer');
+            const searchInput = document.getElementById('stokBahanSearchInput');
+            const clearSearchButton = document.getElementById('stokBahanClearSearchButton');
 
             function formatNumber(value, fractionDigits) {
                 return new Intl.NumberFormat('id-ID', {
@@ -228,8 +238,11 @@
                                             if (totalStokEl && Object.prototype.hasOwnProperty.call(data.meta, 'total_stok')) {
                                                 totalStokEl.textContent = formatNumber(data.meta.total_stok, 2);
                                             }
-                                            if (totalStokSisaEl && Object.prototype.hasOwnProperty.call(data.meta, 'total_stok_sisa_kemarin')) {
-                                                totalStokSisaEl.textContent = formatNumber(data.meta.total_stok_sisa_kemarin, 2);
+                                            if (stokMenipisCountEl && Object.prototype.hasOwnProperty.call(data.meta, 'stok_menipis_count')) {
+                                                stokMenipisCountEl.textContent = formatNumber(data.meta.stok_menipis_count, 0);
+                                            }
+                                            if (stokHabisCountEl && Object.prototype.hasOwnProperty.call(data.meta, 'stok_habis_count')) {
+                                                stokHabisCountEl.textContent = formatNumber(data.meta.stok_habis_count, 0);
                                             }
                                         }
 
@@ -347,6 +360,21 @@
                             paginationContainer.innerHTML = data.data.pagination;
                         }
 
+                        if (data.meta) {
+                            if (totalBahanEl && Object.prototype.hasOwnProperty.call(data.meta, 'total_bahan')) {
+                                totalBahanEl.textContent = formatNumber(data.meta.total_bahan, 0);
+                            }
+                            if (totalStokEl && Object.prototype.hasOwnProperty.call(data.meta, 'total_stok')) {
+                                totalStokEl.textContent = formatNumber(data.meta.total_stok, 2);
+                            }
+                            if (stokMenipisCountEl && Object.prototype.hasOwnProperty.call(data.meta, 'stok_menipis_count')) {
+                                stokMenipisCountEl.textContent = formatNumber(data.meta.stok_menipis_count, 0);
+                            }
+                            if (stokHabisCountEl && Object.prototype.hasOwnProperty.call(data.meta, 'stok_habis_count')) {
+                                stokHabisCountEl.textContent = formatNumber(data.meta.stok_habis_count, 0);
+                            }
+                        }
+
                         attachDeleteHandlers();
                         attachPaginationHandlers();
                     })
@@ -357,6 +385,16 @@
                     });
             }
 
+            function updateClearButtonVisibility() {
+                if (searchInput && clearSearchButton) {
+                    if (searchInput.value.trim() !== '') {
+                        clearSearchButton.style.display = 'block';
+                    } else {
+                        clearSearchButton.style.display = 'none';
+                    }
+                }
+            }
+
             if (listSearchForm) {
                 listSearchForm.addEventListener('submit', function (e) {
                     e.preventDefault();
@@ -364,10 +402,28 @@
                 });
             }
 
-            const satuanSelect = document.querySelector('select[name="satuan"]');
+            const satuanSelect = document.getElementById('stokBahanSatuanFilter');
             if (satuanSelect) {
                 satuanSelect.addEventListener('change', function () {
                     submitFilters(false, null);
+                });
+            }
+
+
+            if (searchInput) {
+                searchInput.addEventListener('input', updateClearButtonVisibility);
+                
+                // Set initial visibility
+                updateClearButtonVisibility();
+            }
+
+            if (clearSearchButton) {
+                clearSearchButton.addEventListener('click', function () {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        updateClearButtonVisibility();
+                        submitFilters(false, null);
+                    }
                 });
             }
 

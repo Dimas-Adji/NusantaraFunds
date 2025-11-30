@@ -25,7 +25,7 @@
         @endif
 
         <div class="row mb-3">
-            <div class="col-md-3 col-sm-6 mb-3">
+            <div class="col-md-3 col-sm-6 mb-3 animate__animated animate__fadeInRight">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -37,7 +37,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 col-sm-6 mb-3">
+            <div class="col-md-3 col-sm-6 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.1s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -51,7 +51,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
             <div class="card-header bg-white py-3">
                 <div class="row g-2 align-items-center">
                     <div class="col-md-9 d-flex align-items-center mb-2 mb-md-0">
@@ -103,14 +103,10 @@
                                         <a href="{{ route('kasir.pelanggan.edit', $pelanggan) }}" class="btn btn-sm btn-outline-primary me-1">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <form method="POST" action="{{ route('kasir.pelanggan.destroy', $pelanggan) }}" class="d-inline"
-                                              onsubmit="return confirm('Hapus pelanggan ini? Data transaksi tetap tersimpan.');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
+                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                onclick="confirmDelete('{{ $pelanggan->id_pelanggan }}', '{{ $pelanggan->nama_pelanggan }}', '{{ $pelanggan->no_hp ?: "Tidak ada nomor HP" }}')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
                                     </td>
                                 </tr>
                             @empty
@@ -125,11 +121,46 @@
                     </table>
                 </div>
             </div>
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex justify-content-end">
-                    {{ $pelangganList->links() }}
-                </div>
+            <div class="card-footer bg-white border-0 py-3">
+                {{ $pelangganList->links('pagination::custom') }}
             </div>
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+function confirmDelete(pelangganId, pelangganNama, pelangganNoHp) {
+    showConfirm({
+        type: 'delete',
+        title: 'Hapus Pelanggan',
+        subtitle: 'Tindakan ini tidak dapat dibatalkan',
+        message: 'Apakah Anda yakin ingin menghapus pelanggan <strong>' + pelangganNama + '</strong>?\n\nData transaksi yang terkait dengan pelanggan ini akan tetap tersimpan.',
+        confirmLabel: 'Hapus Pelanggan',
+        onConfirm: function() {
+            // Create and submit form
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '{{ route('kasir.pelanggan.destroy', ':id:') }}'.replace(':id:', pelangganId);
+            form.innerHTML = `
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_method" value="DELETE">
+            `;
+            document.body.appendChild(form);
+            form.submit();
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Show success notification if there's a success message
+    @if (session('success'))
+    showNotification({
+        type: 'success',
+        title: 'Berhasil!',
+        message: '{{ session('success') }}'
+    });
+    @endif
+});
+</script>
+@endpush

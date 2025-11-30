@@ -212,7 +212,7 @@
                     return bahanState.get(bahanId);
                 }
 
-                function updateRowView(row, state) {
+                function updateRowView(row, state, preserveFocus = false) {
                     const btn = row.querySelector('.btn-toggle-bahan');
                     const jumlahInput = row.querySelector('.jumlah-input');
                     const hargaInput = row.querySelector('.harga-input');
@@ -242,15 +242,21 @@
                         row.classList.remove('table-success');
                     }
 
-                    if (jumlahInput) {
+                    // Simpan elemen yang sedang fokus sebelum mengubah disabled state
+                    const activeElement = preserveFocus ? document.activeElement : null;
+                    const isJumlahFocused = activeElement === jumlahInput;
+                    const isHargaFocused = activeElement === hargaInput;
+                    const isKetFocused = activeElement === ketInput;
+
+                    if (jumlahInput && !isJumlahFocused) {
                         jumlahInput.disabled = !state.selected;
                     }
 
-                    if (hargaInput) {
+                    if (hargaInput && !isHargaFocused) {
                         hargaInput.disabled = !state.selected;
                     }
 
-                    if (ketInput) {
+                    if (ketInput && !isKetFocused) {
                         ketInput.disabled = !state.selected;
                     }
 
@@ -349,7 +355,7 @@
                     updateRowNumbers();
                 }
 
-                function updateStateFromRow(row) {
+                function updateStateFromRow(row, skipValidation = false) {
                     const bahanId = row.dataset.bahanId;
                     if (!bahanId) {
                         return;
@@ -366,13 +372,25 @@
                     state.harga = harga;
                     state.total = jumlah * harga;
 
-                    if (state.selected && (jumlah <= 0 || harga < 0)) {
-                        state.selected = false;
-                        state.selectedAt = 0;
+                    // Hanya validasi dan hapus selection jika skipValidation = false (saat blur/submit)
+                    if (!skipValidation && state.selected) {
+                        const jumlahValue = jumlahInput?.value?.trim() || '';
+                        const hargaValue = hargaInput?.value?.trim() || '';
+                        
+                        // Hapus selection hanya jika kedua input benar-benar kosong
+                        if (jumlahValue === '' && hargaValue === '') {
+                            state.selected = false;
+                            state.selectedAt = 0;
+                        }
                     }
 
-                    updateRowView(row, state);
-                    reorderRows();
+                    // Gunakan preserveFocus=true saat skipValidation=true (saat input aktif)
+                    updateRowView(row, state, skipValidation);
+                    
+                    // Hanya reorder saat tidak sedang input aktif
+                    if (!skipValidation) {
+                        reorderRows();
+                    }
                     recalcGrandTotal();
                 }
 
@@ -417,7 +435,7 @@
                     const harga = parseFloat(row.querySelector('.harga-input')?.value || '0') || 0;
                     state.total = jumlah * harga;
 
-                    updateRowView(row, state);
+                    updateRowView(row, state, false);
                     reorderRows();
                     recalcGrandTotal();
                 }
@@ -436,21 +454,48 @@
                     const btnToggle = row.querySelector('.btn-toggle-bahan');
 
                     if (jumlahInput) {
-                        jumlahInput.addEventListener('input', function () {
-                            updateStateFromRow(row);
+                        jumlahInput.addEventListener('input', function (e) {
+                            // Saat input, skip validation agar tidak kehilangan selection
+                            updateStateFromRow(row, true);
+                        });
+
+                        // Tambahkan event listener untuk blur validation
+                        jumlahInput.addEventListener('blur', function (e) {
+                            // Validasi saat input kehilangan fokus
+                            updateStateFromRow(row, false);
+                        });
+
+                        // Pastikan input tidak kehilangan fokus saat sedang aktif
+                        jumlahInput.addEventListener('focus', function (e) {
+                            // Biarkan input tetap fokus
+                            e.target.select();
                         });
                     }
 
                     if (hargaInput) {
-                        hargaInput.addEventListener('input', function () {
-                            updateStateFromRow(row);
+                        hargaInput.addEventListener('input', function (e) {
+                            // Saat input, skip validation agar tidak kehilangan selection
+                            updateStateFromRow(row, true);
+                        });
+
+                        // Tambahkan event listener untuk blur validation
+                        hargaInput.addEventListener('blur', function (e) {
+                            // Validasi saat input kehilangan fokus
+                            updateStateFromRow(row, false);
+                        });
+
+                        // Pastikan input tidak kehilangan fokus saat sedang aktif
+                        hargaInput.addEventListener('focus', function (e) {
+                            // Biarkan input tetap fokus
+                            e.target.select();
                         });
                     }
 
                     if (ketInput) {
                         ketInput.addEventListener('input', function () {
                             const st = getState(bahanId);
-                            updateRowView(row, st);
+                            // Saat input keterangan, preserve focus juga
+                            updateRowView(row, st, true);
                         });
                     }
 
@@ -485,7 +530,7 @@
                         state.selectedAt = 0;
                     }
 
-                    updateRowView(row, state);
+                    updateRowView(row, state, false);
                 });
 
                 reorderRows();
@@ -496,6 +541,20 @@
                         if (form.dataset.confirmed === 'true') {
                             return;
                         }
+
+                        // Bersihkan state yang tidak valid sebelum validasi submit
+                        bahanState.forEach(function (state, bahanId) {
+                            if (state.selected) {
+                                const row = tableBody.querySelector(`tr[data-bahan-id="${bahanId}"]`);
+                                if (row) {
+                                    // Gunakan updateStateFromRow dengan skipValidation=false untuk validasi yang tepat
+                                    updateStateFromRow(row, false);
+                                }
+                            }
+                        });
+
+                        // Reorder rows setelah pembersihan
+                        reorderRows();
 
                         let hasSelected = false;
                         bahanState.forEach(function (state) {

@@ -2,77 +2,95 @@
 
 namespace Database\Seeders;
 
-use App\Models\KategoriMenu;
-use App\Models\Menu;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class MenuSeeder extends Seeder
 {
     public function run(): void
     {
-        $categories = [
-            'KAT001' => 'Makanan Utama',
-            'KAT002' => 'Makanan Ringan',
-            'KAT003' => 'Minuman',
-            'KAT004' => 'Dessert',
-            'KAT005' => 'Paket Spesial',
-        ];
-
-        foreach ($categories as $id => $name) {
-            KategoriMenu::updateOrCreate(
-                ['id_kategori' => $id],
-                ['nama_kategori' => $name]
-            );
+        // Get user IDs for manajer_input
+        $users = DB::table('user')->where('role', 'manajer')->pluck('id_user')->toArray();
+        
+        if (empty($users)) {
+            $this->command->warn('No manager users found. Using null for manajer_input.');
+            $users = [null];
         }
 
-        $menuItems = [
-            ['id' => 'MEN001', 'nama' => 'Nasi Goreng Special', 'kategori' => 'KAT001', 'harga' => 25000, 'stok' => 50],
-            ['id' => 'MEN002', 'nama' => 'Mie Goreng Jawa', 'kategori' => 'KAT001', 'harga' => 22000, 'stok' => 45],
-            ['id' => 'MEN003', 'nama' => 'Ayam Bakar Bumbu Rujak', 'kategori' => 'KAT001', 'harga' => 35000, 'stok' => 30],
-            ['id' => 'MEN004', 'nama' => 'Rendang Daging', 'kategori' => 'KAT001', 'harga' => 40000, 'stok' => 25],
-            ['id' => 'MEN005', 'nama' => 'Soto Ayam', 'kategori' => 'KAT001', 'harga' => 28000, 'stok' => 40],
-            ['id' => 'MEN006', 'nama' => 'Gado-gado', 'kategori' => 'KAT001', 'harga' => 23000, 'stok' => 35],
-            ['id' => 'MEN007', 'nama' => 'Pecel Lele', 'kategori' => 'KAT001', 'harga' => 30000, 'stok' => 30],
-            ['id' => 'MEN008', 'nama' => 'Bebek Goreng', 'kategori' => 'KAT001', 'harga' => 38000, 'stok' => 20],
+        // Get category IDs
+        $categories = DB::table('kategori_menu')->pluck('id_kategori')->toArray();
+        
+        if (empty($categories)) {
+            $this->command->warn('No menu categories found. Please run KategoriMenuSeeder first.');
+            return;
+        }
 
-            ['id' => 'MEN009', 'nama' => 'Lumpia Semarang', 'kategori' => 'KAT002', 'harga' => 15000, 'stok' => 60],
-            ['id' => 'MEN010', 'nama' => 'Pastel', 'kategori' => 'KAT002', 'harga' => 10000, 'stok' => 70],
-            ['id' => 'MEN011', 'nama' => 'Risoles', 'kategori' => 'KAT002', 'harga' => 12000, 'stok' => 65],
-            ['id' => 'MEN012', 'nama' => 'Tahu Isi', 'kategori' => 'KAT002', 'harga' => 8000, 'stok' => 80],
-            ['id' => 'MEN013', 'nama' => 'Tempe Mendoan', 'kategori' => 'KAT002', 'harga' => 10000, 'stok' => 75],
-            ['id' => 'MEN014', 'nama' => 'Bakwan Jagung', 'kategori' => 'KAT002', 'harga' => 12000, 'stok' => 70],
-
-            ['id' => 'MEN015', 'nama' => 'Es Teh Manis', 'kategori' => 'KAT003', 'harga' => 5000, 'stok' => 100],
-            ['id' => 'MEN016', 'nama' => 'Es Jeruk', 'kategori' => 'KAT003', 'harga' => 8000, 'stok' => 90],
-            ['id' => 'MEN017', 'nama' => 'Es Campur', 'kategori' => 'KAT003', 'harga' => 12000, 'stok' => 80],
-            ['id' => 'MEN018', 'nama' => 'Es Cendol', 'kategori' => 'KAT003', 'harga' => 10000, 'stok' => 85],
-            ['id' => 'MEN019', 'nama' => 'Wedang Jahe', 'kategori' => 'KAT003', 'harga' => 8000, 'stok' => 70],
-            ['id' => 'MEN020', 'nama' => 'Bajigur', 'kategori' => 'KAT003', 'harga' => 10000, 'stok' => 65],
-            ['id' => 'MEN021', 'nama' => 'Kopi Tubruk', 'kategori' => 'KAT003', 'harga' => 7000, 'stok' => 95],
-
-            ['id' => 'MEN022', 'nama' => 'Klepon', 'kategori' => 'KAT004', 'harga' => 8000, 'stok' => 60],
-            ['id' => 'MEN023', 'nama' => 'Lapis Legit', 'kategori' => 'KAT004', 'harga' => 15000, 'stok' => 40],
-            ['id' => 'MEN024', 'nama' => 'Dadar Gulung', 'kategori' => 'KAT004', 'harga' => 10000, 'stok' => 50],
-            ['id' => 'MEN025', 'nama' => 'Bika Ambon', 'kategori' => 'KAT004', 'harga' => 18000, 'stok' => 22],
-            ['id' => 'MEN026', 'nama' => 'Es Pisang Ijo', 'kategori' => 'KAT004', 'harga' => 12000, 'stok' => 45],
-
-            ['id' => 'MEN027', 'nama' => 'Paket Nasi Goreng + Es Teh', 'kategori' => 'KAT005', 'harga' => 28000, 'stok' => 50],
-            ['id' => 'MEN028', 'nama' => 'Paket Ayam Bakar + Nasi + Es Jeruk', 'kategori' => 'KAT005', 'harga' => 40000, 'stok' => 40],
-            ['id' => 'MEN029', 'nama' => 'Paket Bebek Goreng + Nasi + Es Teh', 'kategori' => 'KAT005', 'harga' => 45000, 'stok' => 35],
-            ['id' => 'MEN030', 'nama' => 'Paket Soto Ayam + Es Jeruk + Pastel', 'kategori' => 'KAT005', 'harga' => 35000, 'stok' => 45],
+        $menuNames = [
+            'Nasi Goreng Spesial', 'Nasi Goreng Seafood', 'Nasi Goreng Ayam', 'Nasi Goreng Kambing',
+            'Mie Goreng Jawa', 'Mie Goreng Seafood', 'Mie Goreng Ayam', 'Kwetiau Goreng',
+            'Bihun Goreng', 'Cap Cay Goreng', 'Fuyunghai', 'Ayam Bakar Madura',
+            'Ayam Goreng Krispi', 'Ayam Penyet', 'Ayam Rica-Rica', 'Ayam Geprek',
+            'Sate Ayam', 'Sate Kambing', 'Sate Lilit', 'Sate Padang',
+            'Gado-Gado', 'Pecel Ayam', 'Pecel Lele', 'Lotek',
+            'Soto Ayam', 'Soto Betawi', 'Soto Madura', 'Soto Mie',
+            'Bakso Urat', 'Bakso Tenis', 'Bakso Malang', 'Bakso Super',
+            'Mie Ayam', 'Mie Yamin', 'Mie Aceh', 'Mie Kocok',
+            'Rawon', 'Lontong Balap', 'Tahu Campur', 'Soto Lamongan',
+            'Rendang Padang', 'Gulai Kambing', 'Opor Ayam', 'Kare Ayam',
+            'Sayur Lodeh', 'Sayur Asem', 'Sayur Bobor', 'Sayur Bening',
+            'Ikan Bakar', 'Ikan Goreng', 'Udang Goreng Tepung', 'Cumi Goreng',
+            'Kepiting Saus Tiram', 'Kerang Saos Padang', 'Udang Asam Manis', 'Cumi Cah',
+            'Es Teh Manis', 'Es Teh Tawar', 'Es Jeruk', 'Es Lemon',
+            'Jus Alpukat', 'Jus Mangga', 'Jus Jambu', 'Jus Wortel',
+            'Es Campur', 'Es Buah', 'Es Krim', 'Pancake Durian',
+            'Kopi Hitam', 'Kopi Susu', 'Cappuccino', 'Latte',
+            'Teh Tarik', 'Teh Botol', 'Fanta', 'Coca Cola'
         ];
 
-        foreach ($menuItems as $item) {
-            Menu::updateOrCreate(
-                ['id_menu' => $item['id']],
-                [
-                    'nama_menu' => $item['nama'],
-                    'id_kategori' => $item['kategori'],
-                    'harga' => $item['harga'],
-                    'stok' => $item['stok'],
-                    'is_deleted' => 0,
-                ]
-            );
+        $descriptions = [
+            'Menu favorit dengan bumbu rahasia',
+            'Dibuat dari bahan pilihan terbaik',
+            'Rasa otentik khas nusantara',
+            'Disajikan dengan garnish spesial',
+            'Menu andalan restoran kami',
+            'Dihidangkan hangat dan segar',
+            'Kombinasi sempurna rempah-rempah',
+            'Dibuat oleh chef berpengalaman',
+            'Menu sehat dan bergizi',
+            'Cita rasa yang memukau lidah'
+        ];
+
+        // Generate 60 records
+        for ($i = 0; $i < 60; $i++) {
+            $date = Carbon::now()->subDays(rand(0, 120));
+            $menuName = $menuNames[array_rand($menuNames)];
+            $categoryId = $categories[array_rand($categories)];
+            $description = $descriptions[array_rand($descriptions)];
+            $userId = $users[array_rand($users)];
+            
+            // Random price between 5,000 and 150,000
+            $price = rand(5000, 150000);
+            
+            // Random stock between 0 and 100
+            $stock = rand(0, 100);
+
+            DB::table('menu')->insert([
+                'id_menu' => Str::uuid(),
+                'nama_menu' => $menuName,
+                'id_kategori' => $categoryId,
+                'harga' => $price,
+                'stok' => $stock,
+                'deskripsi' => $description,
+                'foto_menu' => 'menu-' . strtolower(str_replace(' ', '-', $menuName)) . '.jpg',
+                'id_manajer_input' => $userId,
+                'id_manajer_update' => $userId,
+                'is_deleted' => 0,
+            ]);
         }
+
+        $this->command->info('Menu seeder completed successfully!');
+        $this->command->info('Generated 60 menu records');
     }
 }

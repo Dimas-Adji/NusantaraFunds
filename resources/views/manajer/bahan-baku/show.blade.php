@@ -12,12 +12,14 @@
                     <i class="fas fa-box-open me-2"></i>Detail Bahan Baku
                 </h4>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('manajer.bahan-baku') }}" class="btn btn-outline-secondary">
+                    <a href="{{ auth()->user()->role === 'owner' ? route('owner.bahan-baku') : route('manajer.bahan-baku') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i> Kembali ke Daftar
                     </a>
+                    @if(auth()->user()->role !== 'owner')
                     <a href="{{ route('manajer.bahan-baku.edit', $bahan) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-1"></i> Edit
                     </a>
+                    @endif
                 </div>
             </div>
         </div>

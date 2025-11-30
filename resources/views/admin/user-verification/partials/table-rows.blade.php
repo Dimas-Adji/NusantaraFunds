@@ -23,14 +23,14 @@
         </td>
         <td class="text-end">
             <div class="d-flex justify-content-end gap-1">
-                <a href="{{ route('admin.user-verification.show', $user) }}" class="btn btn-sm btn-info">
+                <a href="{{ route('admin.user-verification.show', $user) }}" class="btn btn-sm btn-outline-info" title="Detail">
                     <i class="fas fa-eye"></i>
                 </a>
                 <form action="{{ route('admin.user-verification.destroy', $user) }}" method="POST" class="d-inline"
                       onsubmit="return confirm('Hapus user {{ $user->full_name }}? Tindakan ini tidak dapat dibatalkan.');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-sm btn-danger">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
                         <i class="fas fa-trash"></i>
                     </button>
                 </form>

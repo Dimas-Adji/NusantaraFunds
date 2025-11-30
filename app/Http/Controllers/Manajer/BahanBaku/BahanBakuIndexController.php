@@ -28,7 +28,7 @@ class BahanBakuIndexController extends Controller
             $query->where('satuan', $satuanFilter);
         }
 
-        $bahanList = $query->paginate(20)->withQueryString();
+        $bahanList = $query->paginate(30)->withQueryString();
 
         $totalBahan = BahanBaku::count();
         $totalStok = (float) (BahanBaku::sum('stok') ?? 0);
@@ -52,7 +52,13 @@ class BahanBakuIndexController extends Controller
                 'success' => true,
                 'data' => [
                     'rows' => view('manajer.bahan-baku.partials.table-rows', compact('bahanList'))->render(),
-                    'pagination' => (string) $bahanList->links(),
+                    'pagination' => $bahanList->links('pagination::custom')->toHtml(),
+                ],
+                'meta' => [
+                    'total_bahan' => $totalBahan,
+                    'total_stok' => $totalStok,
+                    'stok_menipis_count' => $stokMenipisCount,
+                    'stok_habis_count' => $stokHabisCount,
                 ],
             ]);
         }

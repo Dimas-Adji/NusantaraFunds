@@ -87,13 +87,13 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="noHp" class="form-label fw-semibold" style="color: #2c3e50;">
-                                    <i class="fas fa-phone me-2" style="color: #16a085;"></i>No HP
+                                    <i class="fas fa-phone me-2" style="color: #16a085;"></i>No HP *
                                 </label>
                                 <div class="input-group">
                                     <span class="input-group-text border-0" style="background-color: #ecf0f1; color: #2c3e50;">
                                         <i class="fas fa-phone-alt"></i>
                                     </span>
-                                    <input type="text" class="form-control border-0 shadow-sm" id="noHp" name="no_hp"
+                                    <input type="text" class="form-control border-0 shadow-sm" id="noHp" name="no_hp" required
                                            style="padding: 0.75rem; background-color: #ffffff; border-radius: 0 8px 8px 0 !important;"
                                            placeholder="Masukkan nomor HP" value="{{ old('no_hp') }}">
                                 </div>
@@ -102,13 +102,13 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="emailKaryawan" class="form-label fw-semibold" style="color: #2c3e50;">
-                                    <i class="fas fa-envelope me-2" style="color: #2980b9;"></i>Email
+                                    <i class="fas fa-envelope me-2" style="color: #2980b9;"></i>Email *
                                 </label>
                                 <div class="input-group">
                                     <span class="input-group-text border-0" style="background-color: #ecf0f1; color: #2c3e50;">
                                         <i class="fas fa-at"></i>
                                     </span>
-                                    <input type="email" class="form-control border-0 shadow-sm" id="emailKaryawan" name="email"
+                                    <input type="email" class="form-control border-0 shadow-sm" id="emailKaryawan" name="email" required
                                            style="padding: 0.75rem; background-color: #ffffff; border-radius: 0 8px 8px 0 !important;"
                                            placeholder="Masukkan email" value="{{ old('email') }}">
                                 </div>
@@ -169,6 +169,8 @@
                 const namaInput = document.getElementById('namaKaryawan');
                 const jabatanSelect = document.getElementById('jabatanKaryawan');
                 const statusCheckbox = document.getElementById('statusAktif');
+                const noHpInput = document.getElementById('noHp');
+                const emailInput = document.getElementById('emailKaryawan');
 
                 if (fotoInput && fotoPreview) {
                     fotoInput.addEventListener('change', function () {
@@ -211,6 +213,28 @@
                             return;
                         }
 
+                        // Validasi nomor HP
+                        if (noHpInput && !noHpInput.value.trim()) {
+                            if (typeof window.showNotification === 'function') {
+                                window.showNotification('warning', 'Nomor HP wajib diisi', 'Silakan masukkan nomor HP karyawan.');
+                            } else {
+                                alert('Nomor HP wajib diisi.');
+                            }
+                            noHpInput.focus();
+                            return;
+                        }
+
+                        // Validasi email
+                        if (emailInput && !emailInput.value.trim()) {
+                            if (typeof window.showNotification === 'function') {
+                                window.showNotification('warning', 'Email wajib diisi', 'Silakan masukkan email karyawan.');
+                            } else {
+                                alert('Email wajib diisi.');
+                            }
+                            emailInput.focus();
+                            return;
+                        }
+
                         const namaText = namaInput ? (namaInput.value || '').trim() : '-';
 
                         let jabatanText = 'Tanpa Jabatan';
@@ -225,6 +249,8 @@
                             'Apakah Anda yakin ingin menambahkan karyawan berikut?',
                             '',
                             'Nama    : ' + namaText,
+                            'No HP   : ' + (noHpInput ? noHpInput.value.trim() : '-'),
+                            'Email   : ' + (emailInput ? emailInput.value.trim() : '-'),
                             'Jabatan : ' + jabatanText,
                             'Status  : ' + statusText,
                         ];

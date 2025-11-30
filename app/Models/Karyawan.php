@@ -69,7 +69,8 @@ class Karyawan extends Model
 
     public function shifts(): BelongsToMany
     {
-        return $this->belongsToMany(ShiftKaryawan::class, 'karyawan_shift', 'id_karyawan', 'id_shift');
+        return $this->belongsToMany(ShiftKaryawan::class, 'karyawan_shift', 'id_karyawan', 'id_shift')
+            ->withPivot(['tanggal', 'id_manajer_input', 'id_manajer_update']);
     }
 
     public function getFotoProfilUrlAttribute(): ?string

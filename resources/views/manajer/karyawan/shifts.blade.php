@@ -16,7 +16,7 @@
                     <h5 class="mb-1">Karyawan: {{ $karyawan->nama }}</h5>
                     <div class="small text-muted">ID: {{ $karyawan->id_karyawan }}</div>
                 </div>
-                <a href="{{ route('manajer.karyawan.show', $karyawan) }}" class="btn btn-outline-secondary">
+                <a href="{{ auth()->user()->role === 'owner' ? route('owner.karyawan.show', $karyawan) : route('manajer.karyawan.show', $karyawan) }}" class="btn btn-outline-secondary">
                     <i class="fas fa-arrow-left me-1"></i> Kembali ke Detail
                 </a>
             </div>

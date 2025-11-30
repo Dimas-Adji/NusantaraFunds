@@ -229,13 +229,7 @@
                     Masukkan alamat email akun Anda. Kami akan mengirimkan link untuk mengatur ulang password.
                 </p>
 
-                @if (session('status'))
-                    <div class="alert alert-success small mb-4" role="alert">
-                        {{ session('status') }}
-                    </div>
-                @endif
-
-                <form method="POST" action="{{ route('password.email') }}">
+                <form method="POST" id="forgotPasswordForm" action="{{ route('password.email') }}">
                     @csrf
                     <div class="form-group">
                         <label class="form-label" for="email">Email</label>
@@ -274,8 +268,94 @@
             </div>
         </div>
     </div>
+    <!-- Modal Sukses Reset Password -->
+    <div class="modal fade" id="resetSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header border-0 justify-content-center">
+                    <h5 class="modal-title"><i class="fas fa-envelope-circle-check me-2 text-success"></i>Link Reset Dikirim</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <i class="fas fa-paper-plane fa-3x text-success" id="resetSuccessIcon"></i>
+                    </div>
+                    <p class="mb-0" id="resetSuccessMessage">Kami telah mengirimkan link reset password ke email Anda.</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Mengerti</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('forgotPasswordForm');
+            const emailInput = document.getElementById('email');
+
+            if (!form) return;
+
+            const showError = (message) => {
+                let errorEl = form.querySelector('.text-error');
+                if (!errorEl) {
+                    errorEl = document.createElement('div');
+                    errorEl.className = 'text-error';
+                    emailInput.closest('.form-group').appendChild(errorEl);
+                }
+                errorEl.textContent = message;
+            };
+
+            const clearError = () => {
+                const errorEl = form.querySelector('.text-error');
+                if (errorEl) {
+                    errorEl.textContent = '';
+                }
+            };
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                clearError();
+
+                const formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: formData,
+                })
+                .then(async (response) => {
+                    const data = await response.json().catch(() => ({}));
+
+                    if (response.ok && data.success) {
+                        const modalEl = document.getElementById('resetSuccessModal');
+                        const msgEl = document.getElementById('resetSuccessMessage');
+                        if (data.message && msgEl) {
+                            msgEl.textContent = data.message;
+                        }
+
+                        const icon = document.getElementById('resetSuccessIcon');
+                        if (icon) {
+                            icon.classList.remove('animate__animated', 'animate__bounce');
+                            void icon.offsetWidth;
+                            icon.classList.add('animate__animated', 'animate__bounce');
+                        }
+
+                        const modal = new bootstrap.Modal(modalEl);
+                        modal.show();
+                    } else {
+                        const message = data.message || 'Gagal mengirim link reset password.';
+                        showError(message);
+                    }
+                })
+                .catch(() => {
+                    showError('Terjadi kesalahan. Silakan coba lagi.');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
- 

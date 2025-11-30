@@ -40,12 +40,6 @@
                             <i class="fas fa-users me-2 text-primary"></i>Daftar Karyawan pada Shift Ini
                         </h5>
 
-                        @php
-                            $karyawanShiftList = $karyawanList->filter(function ($k) use ($selectedKaryawanIds) {
-                                return in_array($k->id_karyawan, $selectedKaryawanIds ?? []);
-                            });
-                        @endphp
-
                         @if($karyawanShiftList->isEmpty())
                             <p class="text-muted mb-0">Belum ada karyawan yang terhubung ke shift ini.</p>
                         @else

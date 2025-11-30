@@ -54,7 +54,7 @@ class MenuIndexController extends Controller
                 'success' => true,
                 'data' => [
                     'rows' => view('manajer.menu.partials.table-rows', compact('menuList'))->render(),
-                    'pagination' => (string) $menuList->links(),
+                    'pagination' => $menuList->links('pagination::custom')->toHtml(),
                     'cards' => view('manajer.menu.partials.card-rows', compact('menuList'))->render(),
                     'stats' => [
                         'total_menu' => $totalMenuCount,

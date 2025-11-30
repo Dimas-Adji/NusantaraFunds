@@ -81,7 +81,7 @@ class PengeluaranIndexController extends Controller
             $pengeluaranQuery->where('id_kategori', $categoryFilter);
         }
 
-        $pengeluaranList = $pengeluaranQuery->paginate(30)->withQueryString();
+        $pengeluaranList = $pengeluaranQuery->paginate(30);
 
         $currentDate = Carbon::now()->format('d M Y');
 
@@ -90,7 +90,7 @@ class PengeluaranIndexController extends Controller
                 'success' => true,
                 'data' => [
                     'rows' => view('manajer.pengeluaran.partials.table-rows', compact('pengeluaranList'))->render(),
-                    'pagination' => (string) $pengeluaranList->links(),
+                    'pagination' => $pengeluaranList->links('pagination::custom')->toHtml(),
                 ],
             ]);
         }

@@ -12,12 +12,14 @@
                     <i class="fas fa-utensils me-2"></i>Detail Menu
                 </h4>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('manajer.menu') }}" class="btn btn-outline-secondary">
+                    <a href="{{ auth()->user()->role === 'owner' ? route('owner.menu') : route('manajer.menu') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i> Kembali ke Daftar
                     </a>
+                    @if(auth()->user()->role !== 'owner')
                     <a href="{{ route('manajer.menu.edit', $menu) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-1"></i> Edit
                     </a>
+                    @endif
                 </div>
             </div>
         </div>

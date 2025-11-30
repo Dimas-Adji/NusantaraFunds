@@ -3,13 +3,18 @@
 
 @forelse ($pengeluaranList as $pengeluaran)
     <tr>
-        <td>{{ $loop->iteration + ($pengeluaranList->currentPage() - 1) * $pengeluaranList->perPage() }}</td>
+        <td>{{ $loop->iteration + ($pengeluaranList->firstItem() - 1) }}</td>
         <td>{{ optional($pengeluaran->tanggal)->locale('id')->translatedFormat('l, d M Y H:i') ?? '-' }}</td>
         <td>{{ $pengeluaran->nama_pengeluaran ?? '-' }}</td>
         <td>
             <span class="badge bg-light text-dark">{{ $pengeluaran->kategori->nama_kategori ?? '-' }}</span>
         </td>
-        <td class="fw-bold text-danger">Rp {{ number_format($pengeluaran->jumlah, 0, ',', '.') }}</td>
+        <td class="fw-bold text-danger">
+            <div class="d-flex justify-content-between align-items-center">
+                <span>Rp</span>
+                <span class="text-end">{{ number_format($pengeluaran->jumlah, 0, ',', '.') }}</span>
+            </div>
+        </td>
         <td>
             @if ($pengeluaran->manajerInput)
                 <small class="text-muted">{{ $pengeluaran->manajerInput->full_name }}</small>

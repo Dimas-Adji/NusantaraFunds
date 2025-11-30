@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string $id_user
  */
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -40,6 +40,7 @@ class User extends Authenticatable
         'no_hp',
         'email',
         'username',
+        'google_id',
         'password',
         'role',
         'status_verifikasi',
@@ -79,6 +80,7 @@ class User extends Authenticatable
         return [
             'tanggal_verifikasi' => 'datetime',
             'tanggal_daftar' => 'datetime',
+            'email_verified_at' => 'datetime',
             'token_expiry' => 'datetime',
             'password' => 'hashed',
             'is_deleted' => 'boolean',
@@ -89,6 +91,13 @@ class User extends Authenticatable
     public const ROLE_OWNER = 'owner';
     public const ROLE_MANAJER = 'manajer';
     public const ROLE_KASIR = 'kasir';
+
+    private static array $rolePrefixes = [
+        self::ROLE_ADMIN => 'ADMN',
+        self::ROLE_OWNER => 'OWNR',
+        self::ROLE_MANAJER => 'MNJR',
+        self::ROLE_KASIR => 'KSR',
+    ];
 
     public const STATUS_PENDING = 'pending';
     public const STATUS_APPROVED = 'approved';
@@ -102,6 +111,30 @@ class User extends Authenticatable
     public function getFullNameAttribute(): string
     {
         return trim("{$this->nama_depan} {$this->nama_belakang}");
+    }
+
+    /**
+     * Generate role-based user ID with auto-increment
+     */
+    public static function generateUserId(string $role): string
+    {
+        $prefix = self::$rolePrefixes[$role] ?? 'USER';
+        
+        // Get the highest numeric ID for this role
+        $lastUser = self::where('role', $role)
+            ->whereRaw("id_user REGEXP '^{$prefix}[0-9]{3}$'")
+            ->orderByRaw("CAST(SUBSTRING(id_user, 5) AS UNSIGNED) DESC")
+            ->first();
+        
+        if ($lastUser) {
+            // Extract number from last ID and increment
+            $lastNumber = (int) substr($lastUser->id_user, -3);
+            $newNumber = $lastNumber + 1;
+        } else {
+            $newNumber = 1;
+        }
+        
+        return $prefix . str_pad($newNumber, 3, '0', STR_PAD_LEFT);
     }
 
     public function getFotoProfilUrlAttribute(): string

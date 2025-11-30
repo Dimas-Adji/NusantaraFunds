@@ -11,7 +11,7 @@
                 <h4 class="mb-0">
                     <i class="fas fa-info-circle me-2"></i>Detail Pembelian Bahan Baku
                 </h4>
-                <a href="{{ route('manajer.pembelian-bahan') }}" class="btn btn-outline-secondary">
+                <a href="{{ auth()->user()->role === 'owner' ? route('owner.pembelian-bahan') : route('manajer.pembelian-bahan') }}" class="btn btn-outline-secondary">
                     <i class="fas fa-arrow-left me-1"></i> Kembali ke Riwayat Pembelian
                 </a>
             </div>

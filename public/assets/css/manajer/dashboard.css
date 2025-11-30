@@ -1,0 +1,550 @@
+:root {
+    --primary: #2c3e50;
+    --primary-light: #3d566e;
+    --primary-dark: #1a252f;
+    --secondary: #e67e22;
+    --secondary-light: #eb9950;
+    --secondary-dark: #d35400;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --info: #3498db;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gray: #95a5a6;
+    --white: #ffffff;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+    color: var(--dark);
+    overflow-x: hidden;
+    padding-top: 1rem;
+}
+
+
+/* ======= Card Styles ======= */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    background-color: var(--white);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.5rem;
+}
+
+.card-title {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+
+/* ======= Stat Cards ======= */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+    transform: rotate(30deg);
+    z-index: 1;
+}
+
+.stat-card.sales {
+    border-left-color: var(--success);
+}
+
+.stat-card.expenses {
+    border-left-color: var(--danger);
+}
+
+.stat-card.menu {
+    border-left-color: var(--info);
+}
+
+.stat-card.inventory {
+    border-left-color: var(--warning);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.15;
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 0;
+}
+
+.stat-card.sales .stat-icon {
+    color: var(--success);
+}
+
+.stat-card.expenses .stat-icon {
+    color: var(--danger);
+}
+
+.stat-card.menu .stat-icon {
+    color: var(--info);
+}
+
+.stat-card.inventory .stat-icon {
+    color: var(--warning);
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+.stat-label {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-change {
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.stat-change.positive {
+    color: var(--success);
+}
+
+.stat-change.negative {
+    color: var(--danger);
+}
+
+
+/* ======= Quick Actions ======= */
+
+.quick-actions-header {
+    padding: 0.75rem 1.5rem;
+}
+
+.quick-actions-header .card-title {
+    font-size: 1rem;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 0.75rem;
+    padding: 0 1rem 1.5rem;
+}
+
+.quick-action-card {
+    border: none;
+    border-radius: 12px;
+    background-color: var(--white);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.quick-action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quick-action-card:hover .quick-action-icon {
+    transform: scale(1.1) translateY(-3px);
+}
+
+.quick-action-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.quick-action-desc {
+    font-size: 0.65rem;
+    color: var(--gray);
+    display: none;
+    margin-bottom: -5px;
+}
+
+
+/* Color variants */
+
+.quick-action-card.add .quick-action-icon {
+    background: linear-gradient(135deg, var(--info) 0%, #2980b9 100%);
+}
+
+.quick-action-card.buy .quick-action-icon {
+    background: linear-gradient(135deg, var(--success) 0%, #219653 100%);
+}
+
+.quick-action-card.report .quick-action-icon {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.quick-action-card.employee .quick-action-icon {
+    background: linear-gradient(135deg, var(--warning) 0%, #e67e22 100%);
+}
+
+.quick-action-card.settings .quick-action-icon {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+}
+
+.quick-action-card.promo .quick-action-icon {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+
+/* ======= Chart Container ======= */
+
+.chart-container {
+    height: 300px;
+    position: relative;
+}
+
+
+/* ======= Top Menu Items ======= */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.menu-item:hover {
+    background-color: rgba(230, 126, 34, 0.05);
+    transform: translateX(5px);
+}
+
+.menu-item-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 1rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover .menu-item-img {
+    transform: scale(1.05);
+}
+
+.menu-item-details {
+    flex: 1;
+}
+
+.menu-item-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+.menu-item-meta {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.menu-item-price {
+    font-weight: 500;
+    color: var(--secondary);
+    margin-right: 0.75rem;
+}
+
+.menu-item-category {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.menu-item-category.food {
+    background-color: rgba(0, 131, 143, 0.1);
+    color: #00838f;
+}
+
+.menu-item-category.drink {
+    background-color: rgba(46, 125, 50, 0.1);
+    color: #2e7d32;
+}
+
+.menu-item-sales {
+    font-weight: 600;
+    color: var(--primary);
+    background-color: rgba(44, 62, 80, 0.05);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+
+/* ======= Inventory Table ======= */
+
+.inventory-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.inventory-table thead th {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    border: none;
+    font-size: 0.85rem;
+}
+
+.inventory-table thead th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+.inventory-table thead th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+.inventory-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.inventory-table tbody tr:hover {
+    background-color: rgba(230, 126, 34, 0.05);
+}
+
+.inventory-table tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    vertical-align: middle;
+    font-size: 0.85rem;
+}
+
+.inventory-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.stock-progress {
+    display: flex;
+    align-items: center;
+}
+
+.progress {
+    height: 6px;
+    border-radius: 3px;
+    flex-grow: 1;
+    margin-right: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.stock-amount {
+    font-weight: 500;
+    min-width: 40px;
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+.status-badge {
+    padding: 0.35rem 0.5rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-badge.available {
+    background-color: rgba(39, 174, 96, 0.1);
+    color: var(--success);
+}
+
+.status-badge.low {
+    background-color: rgba(243, 156, 18, 0.1);
+    color: var(--warning);
+}
+
+.status-badge.out {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: var(--danger);
+}
+
+.action-btn {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: rgba(44, 62, 80, 0.05);
+    color: var(--primary);
+    transition: all 0.2s ease;
+    border: none;
+    font-size: 0.8rem;
+}
+
+.action-btn:hover {
+    background-color: var(--secondary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.action-btn.primary {
+    background-color: var(--secondary);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    width: auto;
+    height: auto;
+    font-size: 0.8rem;
+}
+
+.action-btn.primary:hover {
+    background-color: var(--secondary-dark);
+}
+
+
+/* ======= Responsive Adjustments ======= */
+
+@media (min-width: 576px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 1rem;
+        padding: 0 1.5rem 1.5rem;
+    }
+    .quick-action-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 1rem;
+    }
+    .quick-action-title {
+        font-size: 0.85rem;
+    }
+    .quick-action-desc {
+        display: block;
+    }
+}
+
+@media (min-width: 768px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    }
+    .quick-actions-header {
+        padding: 1rem 1.5rem;
+    }
+    .quick-actions-header .card-title {
+        font-size: 1.1rem;
+    }
+    .stat-value {
+        font-size: 1.75rem;
+    }
+    .stat-label {
+        font-size: 0.9rem;
+    }
+    .stat-change {
+        font-size: 0.85rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+    .menu-item-img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .stat-icon {
+        font-size: 2rem;
+    }
+}
+
+
+/* ======= Scrollbar ======= */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-dark);
+}
+
+h1 {
+    background-color: green;
+    color: green;
+}

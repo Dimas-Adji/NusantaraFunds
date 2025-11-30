@@ -65,9 +65,9 @@
         .brand-logo {
             width: 110px;
             height: 110px;
-            border-radius: 32px;
+            border-radius: 50%;
             background: #ffffff;
-            padding: 18px;
+            border: 3px solid #e3e3e3ff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -261,16 +261,48 @@
                 inset: 18px;
             }
         }
+
+        @keyframes pulse-error {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+            }
+        }
+
+        @keyframes pulse-success {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(39, 174, 96, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(39, 174, 96, 0);
+            }
+        }
     </style>
 </head>
 <body>
     @php
         $hasRegisterErrors = $errors->has('nama_depan') || $errors->has('email') || $errors->has('no_hp') || $errors->has('alamat') || $errors->has('role');
-        $hasLoginErrors = $errors->has('username') || $errors->has('password');
+        $loginErrorBag = $errors->getBag('login');
+        $hasLoginErrors = $loginErrorBag->has('username') || $loginErrorBag->has('password');
         $resolvedTab = $activeTab ?? ($hasRegisterErrors ? 'register' : 'login');
-        $loginErrorMessages = collect($errors->get('username'))
-            ->merge($errors->get('password'))
+        $loginErrorMessages = collect($loginErrorBag->get('username'))
+            ->merge($loginErrorBag->get('password'))
             ->filter();
+        $globalError = session('global_error');
     @endphp
     <div class="auth-wrapper">
         <div class="auth-card row g-0">
@@ -336,11 +368,17 @@
                                 @endif
                             </div>
 
-                            <button type="submit" class="btn btn-primary w-100">
+                            <button type="submit" class="btn btn-primary w-100 mb-3">
                                 <i class="fas fa-shield"></i>
                                 <span class="ms-2">Masuk Sekarang</span>
                             </button>
+
+                            <a href="{{ route('google.redirect') }}" class="btn btn-outline-secondary w-100">
+                                <i class="fab fa-google me-2"></i>
+                                <span>Login dengan Google</span>
+                            </a>
                         </form>
+
                     </div>
 
                     <div class="tab-pane fade {{ $resolvedTab === 'register' ? 'show active' : '' }}" id="register" role="tabpanel" aria-labelledby="register-tab">
@@ -381,7 +419,7 @@
                                     <label class="form-label" for="registerPhone">No HP</label>
                                     <div class="input-with-icon">
                                         <span class="form-icon"><i class="fas fa-phone"></i></span>
-                                        <input type="tel" id="registerPhone" name="no_hp" value="{{ old('no_hp') }}" placeholder="08xxxxxxxx" required>
+                                        <input type="tel" id="registerPhone" name="no_hp" value="{{ old('no_hp') }}" placeholder="08xxxxxxxx">
                                     </div>
                                     @error('no_hp')
                                         <div class="text-error">{{ $message }}</div>
@@ -394,11 +432,13 @@
                                     <label class="form-label" for="registerUsername">Username</label>
                                     <div class="input-with-icon">
                                         <span class="form-icon"><i class="fas fa-user-circle"></i></span>
-                                        <input type="text" id="registerUsername" name="username" value="{{ old('username') }}" placeholder="Username" required>
+                                        <input type="text" id="registerUsername" name="username" value="{{ $hasRegisterErrors ? old('username') : '' }}" placeholder="Username" required>
                                     </div>
-                                    @error('username')
-                                        <div class="text-error">{{ $message }}</div>
-                                    @enderror
+                                    @if ($resolvedTab === 'register')
+                                        @error('username')
+                                            <div class="text-error">{{ $message }}</div>
+                                        @enderror
+                                    @endif
                                 </div>
                                 <div class="col-md-5 form-group">
                                     <label class="form-label" for="registerRole">Role</label>
@@ -466,7 +506,13 @@
                                 <i class="fas fa-user-plus"></i>
                                 <span class="ms-2">Registrasi Sekarang</span>
                             </button>
+
+                            <a href="{{ route('google.register.redirect') }}" class="btn btn-outline-secondary w-100 mt-3">
+                                <i class="fab fa-google me-2"></i>
+                                <span>Daftar dengan Google</span>
+                            </a>
                         </form>
+
                     </div>
                 </div>
 
@@ -480,17 +526,79 @@
     <!-- Login Error Modal -->
     <div class="modal fade" id="loginErrorModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title"><i class="fas fa-circle-exclamation me-2"></i>Login Gagal</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border: none; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div class="modal-icon-wrapper me-3" style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-times-circle" style="font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" style="font-weight: 700; font-size: 1.25rem;">Login Gagal</h5>
+                            <small style="opacity: 0.9; font-size: 0.875rem;">Terjadi kesalahan login</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="opacity: 0.8; font-size: 0.875rem;"></button>
                 </div>
-                <div class="modal-body text-center py-4">
-                    <i class="fas fa-lock fa-3x text-danger mb-3"></i>
-                    <p class="modal-message mb-0" id="loginErrorMessage"></p>
+                <div class="modal-body text-center py-4 px-3" style="background: linear-gradient(180deg, #fff8f6 0%, #ffffff 100%);">
+                    <div class="error-animation mb-3">
+                        <div style="width: 60px; height: 60px; margin: 0 auto; position: relative;">
+                            <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05)); display: flex; align-items: center; justify-content: center; animation: pulse-error 2s infinite;">
+                                <i class="fas fa-exclamation-triangle" style="font-size: 24px; color: var(--primary-color);"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="modal-message mb-3" id="loginErrorMessage" style="font-size: 1rem; font-weight: 500; color: var(--secondary-color); line-height: 1.5; max-width: 380px; margin: 0 auto;"></p>
+                    <div class="alert alert-light border-0" style="background: rgba(255, 107, 53, 0.05); border-radius: 12px; padding: 12px; margin-top: 16px;">
+                        <small style="color: var(--muted-color); font-size: 0.875rem;">
+                            <i class="fas fa-info-circle me-2" style="color: var(--primary-color);"></i>
+                            Periksa kembali username dan password yang Anda masukkan.
+                        </small>
+                    </div>
                 </div>
-                <div class="modal-footer border-0 justify-content-center">
-                    <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal">Coba Lagi</button>
+                <div class="modal-footer border-0 justify-content-center pb-3" style="background: #ffffff;">
+                    <button type="button" class="btn px-5 py-2" data-bs-dismiss="modal" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border: none; border-radius: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-redo me-2"></i>Coba Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerErrorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border: none; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div class="modal-icon-wrapper me-3" style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user-xmark" style="font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" style="font-weight: 700; font-size: 1.25rem;">Registrasi Gagal</h5>
+                            <small style="opacity: 0.9; font-size: 0.875rem;">Terjadi kesalahan pendaftaran</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="opacity: 0.8; font-size: 0.875rem;"></button>
+                </div>
+                <div class="modal-body text-center py-4 px-3" style="background: linear-gradient(180deg, #fff8f6 0%, #ffffff 100%);">
+                    <div class="error-animation mb-3">
+                        <div style="width: 60px; height: 60px; margin: 0 auto; position: relative;">
+                            <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05)); display: flex; align-items: center; justify-content: center; animation: pulse-error 2s infinite;">
+                                <i class="fas fa-exclamation-triangle" style="font-size: 24px; color: var(--primary-color);"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="modal-message mb-3" id="registerErrorMessage" style="font-size: 1rem; font-weight: 500; color: var(--secondary-color); line-height: 1.5; max-width: 380px; margin: 0 auto;"></p>
+                    <div class="alert alert-light border-0" style="background: rgba(255, 107, 53, 0.05); border-radius: 12px; padding: 12px; margin-top: 16px;">
+                        <small style="color: var(--muted-color); font-size: 0.875rem;">
+                            <i class="fas fa-info-circle me-2" style="color: var(--primary-color);"></i>
+                            Pastikan data yang Anda masukkan sudah benar dan sesuai dengan ketentuan yang berlaku.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center pb-3" style="background: #ffffff;">
+                    <button type="button" class="btn px-5 py-2" data-bs-dismiss="modal" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border: none; border-radius: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-check me-2"></i>Mengerti
+                    </button>
                 </div>
             </div>
         </div>
@@ -499,18 +607,52 @@
     <!-- Registration Success Modal -->
     <div class="modal fade" id="registerStatusModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-info text-white">
-                    <h5 class="modal-title"><i class="fas fa-user-clock me-2"></i>Registrasi Berhasil</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border: none; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div class="modal-icon-wrapper me-3" style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user-check" style="font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" style="font-weight: 700; font-size: 1.25rem;">Registrasi Berhasil</h5>
+                            <small style="opacity: 0.9; font-size: 0.875rem;">Pendaftaran Anda telah diterima</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="opacity: 0.8; font-size: 0.875rem;"></button>
                 </div>
-                <div class="modal-body text-center py-4">
-                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
-                    <p class="modal-message mb-0">
-                        Pendaftaran Anda berhasil!<br>
-                        ID Akun: <strong id="registeredUserId"></strong><br>
-                        Menunggu persetujuan admin.
-                    </p>
+                <div class="modal-body text-center py-4 px-3" style="background: linear-gradient(180deg, #f0fff4 0%, #ffffff 100%);">
+                    <div class="success-animation mb-3">
+                        <div style="width: 60px; height: 60px; margin: 0 auto; position: relative;">
+                            <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(39, 174, 96, 0.05)); display: flex; align-items: center; justify-content: center; animation: pulse-success 2s infinite;">
+                                <i class="fas fa-check-circle" style="font-size: 24px; color: #27ae60;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="success-message mb-3" style="font-size: 1rem; font-weight: 500; color: var(--secondary-color); line-height: 1.5;">
+                        <p class="mb-2" style="font-size: 1.05rem; font-weight: 600; color: #27ae60;">
+                            <i class="fas fa-check-circle me-2"></i>Pendaftaran Anda berhasil!
+                        </p>
+                        <div class="account-info" style="background: rgba(39, 174, 96, 0.05); border-radius: 12px; padding: 12px; margin: 12px 0;">
+                            <p class="mb-1" style="margin: 0;">
+                                <small style="color: var(--muted-color);">ID Akun:</small><br>
+                                <strong id="registeredUserId" style="font-size: 1.1rem; color: #27ae60;"></strong>
+                            </p>
+                        </div>
+                        <p class="mb-0" style="color: var(--muted-color); font-size: 0.9rem;">
+                            <i class="fas fa-clock me-2" style="color: #f39c12;"></i>Menunggu persetujuan admin.
+                        </p>
+                    </div>
+                    <div class="alert alert-light border-0" style="background: rgba(39, 174, 96, 0.05); border-radius: 12px; padding: 12px;">
+                        <small style="color: var(--muted-color); font-size: 0.875rem;">
+                            <i class="fas fa-info-circle me-2" style="color: #27ae60;"></i>
+                            Anda akan menerima notifikasi ketika akun telah disetujui.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center pb-3" style="background: #ffffff;">
+                    <button type="button" class="btn px-5 py-2" data-bs-dismiss="modal" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border: none; border-radius: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3); transition: all 0.3s ease;">
+                        <i class="fas fa-check me-2"></i>Mengerti
+                    </button>
                 </div>
             </div>
         </div>
@@ -532,18 +674,57 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+
+            const clearForm = (form) => {
+                if (!form) return;
+                const elements = form.querySelectorAll('input, textarea, select');
+                elements.forEach((el) => {
+                    if (el.name === '_token') return;
+                    if (el.type === 'checkbox' || el.type === 'radio') {
+                        el.checked = false;
+                    } else if (el.tagName.toLowerCase() === 'select') {
+                        el.selectedIndex = 0;
+                    } else {
+                        el.value = '';
+                    }
+                });
+            };
+
             const registration = @json(session('registration_success'));
             if (registration) {
                 const modal = new bootstrap.Modal(document.getElementById('registerStatusModal'));
                 document.getElementById('registeredUserId').textContent = registration.id;
                 modal.show();
+                clearForm(registerForm);
             }
 
+            const registrationError = @json($globalError);
             const loginErrors = @json($loginErrorMessages->values());
+
+            if (registrationError) {
+                // Check if this is a login-related error (Google login error)
+                if (registrationError.includes('Google') || registrationError.includes('google')) {
+                    // Show Login Error Modal for Google login errors
+                    const errorModal = new bootstrap.Modal(document.getElementById('loginErrorModal'));
+                    document.getElementById('loginErrorMessage').textContent = registrationError;
+                    errorModal.show();
+                    clearForm(loginForm);
+                } else {
+                    // Show Registration Error Modal for other errors
+                    const regErrorModal = new bootstrap.Modal(document.getElementById('registerErrorModal'));
+                    document.getElementById('registerErrorMessage').textContent = registrationError;
+                    regErrorModal.show();
+                    clearForm(registerForm);
+                }
+            }
+
             if (loginErrors.length) {
                 const errorModal = new bootstrap.Modal(document.getElementById('loginErrorModal'));
                 document.getElementById('loginErrorMessage').textContent = loginErrors[0];
                 errorModal.show();
+                clearForm(loginForm);
             }
         });
     </script>

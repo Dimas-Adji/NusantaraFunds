@@ -33,7 +33,10 @@
             <div class="alert alert-info alert-dismissible fade show" role="alert">
                 <i class="fas fa-wallet me-2"></i>
                 Saldo Modal Saat Ini:
-                <strong>Rp {{ number_format($modalSaldo, 0, ',', '.') }}</strong>.
+                <div class="d-inline-flex justify-content-between align-items-center" style="min-width: 120px;">
+                    <span>Rp</span>
+                    <span class="text-end">{{ number_format($modalSaldo, 0, ',', '.') }}</span>
+                </div>
                 Semua pengeluaran akan mengurangi saldo ini.
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>

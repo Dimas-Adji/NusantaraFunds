@@ -23,7 +23,7 @@ class BahanBakuShowController extends Controller
             ->get();
 
         $totalDibeli = (float) $bahan->pembelianBahan()->sum('jumlah');
-        $totalDipakai = (float) $bahan->penggunaanBahan()->sum('jumlah_digunakan');
+        $totalDipakai = (float) $bahan->penggunaanBahan()->sum('jumlah');
 
         $ringkasan = [
             'total_dibeli' => $totalDibeli,

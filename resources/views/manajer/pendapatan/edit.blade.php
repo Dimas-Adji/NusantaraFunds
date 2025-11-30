@@ -93,7 +93,7 @@
                                     </span>
                                     <input type="datetime-local" class="form-control border-0 shadow-sm" id="tanggalPendapatan" name="tanggal_pendapatan" required
                                            style="padding: 0.75rem; background-color: #ffffff; border-radius: 0 8px 8px 0 !important;"
-                                           value="{{ old('tanggal_pendapatan', optional($pendapatan->tanggal_pendapatan)->format('Y-m-d\TH:i')) }}">
+                                           value="{{ old('tanggal_pendapatan', $pendapatan->tanggal_pendapatan ? \Carbon\Carbon::parse($pendapatan->tanggal_pendapatan)->format('Y-m-d\TH:i') : '') }}">
                                 </div>
                             </div>
                         </div>

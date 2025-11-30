@@ -40,11 +40,24 @@ class PembelianBahan extends Model
         'jumlah' => 'decimal:2',
         'harga_satuan' => 'decimal:2',
         'total_harga' => 'decimal:2',
+        'total_harga_transaksi' => 'decimal:2',
         'tanggal_pembelian' => 'datetime',
         'tanggal_terjadi' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    // Accessor untuk manajerInput pada query yang dikelompokkan
+    public function getManajerInputAttribute()
+    {
+        // Jika relasi sudah di-load, gunakan itu
+        if (isset($this->relations['manajerInput'])) {
+            return $this->relations['manajerInput'];
+        }
+        
+        // Fallback ke relasi biasa
+        return $this->belongsTo(User::class, 'id_manajer_input', 'id_user');
+    }
 
     public function bahan(): BelongsTo
     {

@@ -68,7 +68,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
             <div class="card-header bg-white py-3">
                 <div class="row align-items-center g-3">
                     <div class="col-12 d-flex justify-content-between align-items-center mb-2 mb-md-0">
@@ -159,10 +159,8 @@
                 </div>
             </div>
 
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex justify-content-end" id="menuPaginationContainer">
-                    {{ $menuList->links() }}
-                </div>
+            <div class="card-footer bg-white border-0 py-3" id="menuPaginationContainer">
+                {{ $menuList->links('pagination::custom') }}
             </div>
         </div>
     </div>

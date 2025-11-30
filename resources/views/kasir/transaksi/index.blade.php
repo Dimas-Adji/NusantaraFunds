@@ -7,7 +7,7 @@
 @section('content')
     <div class="container-fluid">
         <div class="row mb-2 summary-cards">
-            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3 animate__animated animate__fadeInRight">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -22,7 +22,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.1s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -35,7 +35,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.2s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-6 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.3s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -63,7 +63,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
             <div class="card-header bg-white py-3">
                 <div class="row align-items-center g-3">
                     <div class="col-12 d-flex justify-content-between align-items-center mb-2 mb-md-0">
@@ -158,10 +158,8 @@
                     </table>
                 </div>
             </div>
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex justify-content-end" id="transaksiPaginationContainer">
-                    {{ $transaksiList->links() }}
-                </div>
+            <div class="card-footer bg-white border-0 py-3" id="transaksiPaginationContainer">
+                {{ $transaksiList->links('pagination::custom') }}
             </div>
         </div>
     </div>

@@ -1,0 +1,141 @@
+/* Style dasar untuk halaman pembelian bahan */
+
+.pembelian-bahan-page .summary-cards .card {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.pembelian-bahan-page .summary-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pembelian-bahan-page .summary-cards .card-body {
+    padding: 1.5rem;
+}
+
+.pembelian-bahan-page .summary-cards .card-title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.pembelian-bahan-page .summary-cards i {
+    font-size: 1.2rem;
+}
+
+.pembelian-bahan-page .table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pembelian-bahan-page .table {
+    margin-bottom: 0;
+}
+
+.pembelian-bahan-page .table thead th {
+    background-color: #f8f9fa;
+    border-bottom-width: 1px;
+    font-weight: 600;
+    color: #495057;
+    padding: 1rem;
+}
+
+.pembelian-bahan-page .table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-color: #f1f3f5;
+}
+
+.pembelian-bahan-page .table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+
+/* Animasi untuk notifikasi */
+
+.checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+    stroke: #28a745;
+    fill: none;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: block;
+    stroke-width: 2;
+    stroke: #fff;
+    stroke-miterlimit: 10;
+    margin: 10% auto;
+    box-shadow: inset 0px 0px 0px #28a745;
+    animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes scale {
+    0%,
+    100% {
+        transform: none;
+    }
+    50% {
+        transform: scale3d(1.1, 1.1, 1);
+    }
+}
+
+@keyframes fill {
+    100% {
+        box-shadow: inset 0px 0px 0px 30px #28a745;
+    }
+}
+
+
+/* Style untuk pagination */
+
+.pagination {
+    margin-bottom: 0;
+}
+
+.page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.page-link {
+    color: #007bff;
+    padding: 0.5rem 0.75rem;
+}
+
+.page-link:hover {
+    color: #0056b3;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 767.98px) {
+    .pembelian-bahan-page .summary-cards .col-6 {
+        margin-bottom: 1rem;
+    }
+    .pembelian-bahan-page .table thead th,
+    .pembelian-bahan-page .table tbody td {
+        padding: 0.75rem;
+    }
+}

@@ -130,15 +130,196 @@
             }
         }
 
-        @keyframes line-fall {
+        /* Login Success Animation - NusantaraFunds Theme */
+        .login-success-animation {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .login-success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 3px solid #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            animation: nusantara-pulse 3s ease-in-out infinite;
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+            padding: 0;
+        }
+
+        .login-success-icon::before {
+            content: none;
+        }
+
+        .login-success-icon i {
+            color: white;
+            font-size: 2.5rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes nusantara-pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+                border-color: #ff6b35;
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 20px 50px rgba(255, 107, 53, 0.6);
+                border-color: #f7931e;
+            }
+        }
+
+        @keyframes rotate-nusantara-gradient {
             0% {
-                transform: translateY(-20px);
-                opacity: 0;
+                transform: rotate(0deg);
             }
             100% {
-                transform: translateY(0);
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-success-text {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-top: 25px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .login-success-subtitle {
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .login-success-modal {
+            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .login-success-content {
+            background: linear-gradient(145deg, #ffffff 0%, #fff5ef 50%, #ffffff 100%);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-success-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e, #ff8c42, #ffa500, #ff6b35);
+            background-size: 300% 100%;
+            animation: flowing-nusantara-gradient 3s ease-in-out infinite;
+        }
+
+        @keyframes flowing-nusantara-gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .auto-close-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            border-radius: 0 0 24px 24px;
+            animation: countdown-nusantara 3s linear forwards;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        @keyframes countdown-nusantara {
+            from {
+                width: 100%;
                 opacity: 1;
             }
+            to {
+                width: 0%;
+                opacity: 0.3;
+            }
+        }
+
+        .success-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            animation: float-up-nusantara 4s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 40%; animation-delay: 1s; }
+        .particle:nth-child(3) { left: 60%; animation-delay: 2s; }
+        .particle:nth-child(4) { left: 80%; animation-delay: 3s; }
+        .particle:nth-child(5) { left: 30%; animation-delay: 1.5s; }
+        .particle:nth-child(6) { left: 70%; animation-delay: 2.5s; }
+
+        @keyframes float-up-nusantara {
+            0% {
+                transform: translateY(100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .nusantara-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
         }
     </style>
 
@@ -231,18 +412,88 @@
             const iconEl = document.getElementById('globalNotificationIcon');
             const titleEl = document.getElementById('globalNotificationTitle');
             const messageEl = document.getElementById('globalNotificationMessage');
+            const modalContent = modalEl.querySelector('.modal-content');
 
             if (!iconEl || !titleEl || !messageEl) {
                 return;
             }
 
             iconEl.innerHTML = '';
+            
+            // Reset classes
+            modalContent.className = 'modal-content border-0 shadow-lg';
+            modalEl.querySelector('.modal-dialog').className = 'modal-dialog modal-dialog-centered';
 
             if (type === 'success') {
                 const lowerMessage = (message || '').toLowerCase();
                 const isDelete = lowerMessage.includes('dihapus') || lowerMessage.includes('hapus');
+                const isLogin = lowerMessage.includes('selamat datang') || lowerMessage.includes('berhasil login');
 
-                if (isDelete) {
+                if (isLogin) {
+                    // Apply login success styling
+                    modalEl.classList.add('login-success-modal');
+                    modalContent.classList.add('login-success-content');
+                    
+                    // Add particles
+                    const particlesContainer = document.createElement('div');
+                    particlesContainer.className = 'success-particles';
+                    for (let i = 0; i < 6; i++) {
+                        const particle = document.createElement('div');
+                        particle.className = 'particle';
+                        particlesContainer.appendChild(particle);
+                    }
+                    iconEl.appendChild(particlesContainer);
+                    
+                    // Ikon login success: logo NusantaraFunds dengan animasi
+                    iconEl.innerHTML = `
+                        <div class="login-success-animation">
+                            <div class="login-success-icon">
+                                <img src="{{ asset('storage/logo/logo.png') }}" alt="NusantaraFunds" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover;">
+                            </div>
+                        </div>
+                    `;
+                    titleEl.className = 'mb-2 fw-bold login-success-text';
+                    
+                    // Add subtitle
+                    const subtitleEl = document.createElement('div');
+                    subtitleEl.className = 'login-success-subtitle';
+                    subtitleEl.textContent = 'Authentication successful';
+                    
+                    // Add NusantaraFunds badge
+                    const badgeEl = document.createElement('div');
+                    badgeEl.className = 'nusantara-badge';
+                    badgeEl.innerHTML = '<i class="fas fa-chart-line me-1"></i> NusantaraFunds';
+                    
+                    // Clear and append elements
+                    const modalBody = modalEl.querySelector('.modal-body');
+                    modalBody.innerHTML = '';
+                    modalBody.appendChild(iconEl);
+                    modalBody.appendChild(titleEl);
+                    modalBody.appendChild(subtitleEl);
+                    modalBody.appendChild(badgeEl);
+                    
+                    // Set title and message
+                    titleEl.textContent = title || '';
+                    subtitleEl.textContent = message || '';
+                    
+                    // Add countdown indicator
+                    const existingIndicator = modalContent.querySelector('.auto-close-indicator');
+                    if (existingIndicator) {
+                        existingIndicator.remove();
+                    }
+                    const indicator = document.createElement('div');
+                    indicator.className = 'auto-close-indicator';
+                    modalContent.appendChild(indicator);
+                    
+                    // Auto close after 3 seconds
+                    setTimeout(() => {
+                        const modal = bootstrap.Modal.getInstance(modalEl);
+                        if (modal) {
+                            modal.hide();
+                        }
+                    }, 3000);
+                    
+                } else if (isDelete) {
                     // Ikon hapus: trash dengan animasi CSS
                     iconEl.innerHTML = `
                         <div class="trash-animation">
@@ -254,6 +505,7 @@
                             </div>
                         </div>
                     `;
+                    titleEl.className = 'mb-3 fw-bold text-success';
                 } else {
                     // Ikon sukses: SVG checkmark dengan animasi CSS
                     iconEl.innerHTML = `
@@ -262,9 +514,8 @@
                             <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                         </svg>
                     `;
+                    titleEl.className = 'mb-3 fw-bold text-success';
                 }
-
-                titleEl.className = 'mb-3 fw-bold text-success';
             } else if (type === 'error') {
                 iconEl.innerHTML = '<i class="fas fa-exclamation-circle fa-3x text-danger animate__animated animate__headShake"></i>';
                 titleEl.className = 'mb-3 fw-bold text-danger';
@@ -371,16 +622,8 @@
                         logoutModal.hide();
                     }
 
-                    const submitLogout = function () {
-                        logoutForm.submit();
-                    };
-
-                    if (typeof window.showNotification === 'function') {
-                        window.showNotification('success', 'Berhasil Logout', 'Anda telah berhasil keluar dari sistem. Mengarahkan ke halaman login...');
-                        setTimeout(submitLogout, 1500);
-                    } else {
-                        submitLogout();
-                    }
+                    // Submit logout form immediately without notification
+                    logoutForm.submit();
                 });
             }
         });

@@ -102,7 +102,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
             <div class="card-header bg-white d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                 <h5 class="mb-0"><i class="fas fa-history me-2"></i>Riwayat Absensi</h5>
                 <a

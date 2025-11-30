@@ -12,12 +12,14 @@
                     <i class="fas fa-file-invoice-dollar me-2"></i>Detail Pengeluaran
                 </h4>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('manajer.pengeluaran') }}" class="btn btn-outline-secondary">
+                    <a href="{{ auth()->user()->role === 'owner' ? route('owner.pengeluaran') : route('manajer.pengeluaran') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i> Kembali ke Daftar
                     </a>
+                    @if(auth()->user()->role !== 'owner')
                     <a href="{{ route('manajer.pengeluaran.edit', $pengeluaran) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-1"></i> Edit
                     </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -48,7 +50,10 @@
                         <div class="row mb-2">
                             <div class="col-sm-4 text-muted">Jumlah</div>
                             <div class="col-sm-8 fw-bold text-danger">
-                                Rp {{ number_format($pengeluaran->jumlah, 0, ',', '.') }}
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>Rp</span>
+                                    <span class="text-end">{{ number_format($pengeluaran->jumlah, 0, ',', '.') }}</span>
+                                </div>
                             </div>
                         </div>
                         <div class="row mb-2">
@@ -64,7 +69,7 @@
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <h5 class="mb-0"><i class="fas fa-shopping-cart me-2"></i>Transaksi Pembelian Bahan Terkait</h5>
                                 @php($firstPembelian = $pembelianItems->first())
-                                <a href="{{ route('manajer.pembelian-bahan.show', $firstPembelian) }}" class="btn btn-sm btn-outline-info">
+                                <a href="{{ auth()->user()->role === 'owner' ? route('owner.pembelian-bahan.show', $firstPembelian) : route('manajer.pembelian-bahan.show', $firstPembelian) }}" class="btn btn-sm btn-outline-info">
                                     <i class="fas fa-eye me-1"></i>Lihat Detail Pembelian
                                 </a>
                             </div>
@@ -81,7 +86,10 @@
                             <div class="row mb-0">
                                 <div class="col-sm-4 text-muted">Total Pembelian</div>
                                 <div class="col-sm-8 fw-bold text-danger">
-                                    Rp {{ number_format($pembelianTotal ?? 0, 0, ',', '.') }}
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Rp</span>
+                                        <span class="text-end">{{ number_format($pembelianTotal ?? 0, 0, ',', '.') }}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -1,5 +1,9 @@
 @extends('layouts.dashboard')
 
+@php
+    $activePage = 'pengaturan';
+@endphp
+
 @push('styles')
 <style>
   /* === Corporate polished theme (match sidebar: dark navy + orange accent) === */

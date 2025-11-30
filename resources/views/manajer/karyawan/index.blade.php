@@ -98,6 +98,11 @@
                                            style="padding: 10px;"
                                            placeholder="Cari karyawan..."
                                            value="{{ $searchQuery }}">
+                                    <button class="position-absolute end-0 top-50 translate-middle-y"
+                                            style="margin-right: 45px; width: 35px; height: 35px; z-index: 10; padding: 2px; display: none; background: none; border: none; color: #6c757d; font-size: 16px;"
+                                            type="button" id="karyawanClearSearchButton" title="Hapus pencarian">
+                                        ×
+                                    </button>
                                     <button class="btn btn-primary rounded-circle position-absolute end-0 top-50 translate-middle-y"
                                             style="margin-right: 5px; width: 35px; height: 35px; z-index: 10; padding: 2px;"
                                             type="submit" id="karyawanSearchButton">
@@ -123,7 +128,7 @@
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
-                        <thead>
+                            <thead>
                         <tr>
                             <th>No</th>
                             <th>Foto</th>
@@ -135,15 +140,84 @@
                         </tr>
                         </thead>
                         <tbody id="karyawanTableBody">
-                        @include('manajer.karyawan.partials.table-rows')
+                        @if($karyawanList->isEmpty())
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted mb-0">Belum ada data karyawan.</p>
+                                </td>
+                            </tr>
+                        @else
+                            @foreach($karyawanList as $index => $karyawan)
+                                <tr>
+                                    <td>{{ $karyawanList->firstItem() + $index }}</td>
+                                    <td>
+                                        @if($karyawan->poto_profile)
+                                            <img src="{{ $karyawan->foto_profil_url ?: asset('storage/foto_karyawan/' . $karyawan->poto_profile) }}" 
+                                                 alt="{{ $karyawan->nama }}" 
+                                                 class="rounded-circle" 
+                                                 style="width: 40px; height: 40px; object-fit: cover;">
+                                        @else
+                                            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center" 
+                                                 style="width: 40px; height: 40px;">
+                                                <i class="fas fa-user text-white"></i>
+                                            </div>
+                                        @endif
+                                    </td>
+                                    <td>{{ $karyawan->nama }}</td>
+                                    <td>{{ $karyawan->jabatan?->nama_jabatan ?? '-' }}</td>
+                                    <td>
+                                        @if($karyawan->shifts && $karyawan->shifts->count() > 0)
+                                            @foreach($karyawan->shifts->take(2) as $shift)
+                                                <span class="badge bg-primary me-1">{{ $shift->nama_shift }}</span>
+                                            @endforeach
+                                            @if($karyawan->shifts->count() > 2)
+                                                <span class="badge bg-secondary">+{{ $karyawan->shifts->count() - 2 }}</span>
+                                            @endif
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if($karyawan->status_aktif)
+                                            <span class="badge bg-success">Aktif</span>
+                                        @else
+                                            <span class="badge bg-danger">Non-Aktif</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a href="{{ route('manajer.karyawan.show', $karyawan->id_karyawan) }}" 
+                                               class="btn btn-sm btn-outline-info" 
+                                               title="Detail">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="{{ route('manajer.karyawan.edit', $karyawan->id_karyawan) }}" 
+                                               class="btn btn-sm btn-outline-warning" 
+                                               title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button type="button" 
+                                                    class="btn btn-sm btn-outline-danger btn-delete" 
+                                                    data-id="{{ $karyawan->id_karyawan }}" 
+                                                    data-nama="{{ $karyawan->nama }}" 
+                                                    data-bs-toggle="modal" 
+                                                    data-bs-target="#confirmDeleteModal" 
+                                                    title="Hapus">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
                         </tbody>
                     </table>
                 </div>
             </div>
-            <div class="card-footer bg-white border-0">
-                <div id="karyawanPaginationContainer" class="py-3 d-flex justify-content-center">
-                    {{ $karyawanList->links() }}
-                </div>
+            
+            <div class="card-footer bg-white border-0 py-3" id="karyawanPaginationContainer">
+                {{ $karyawanList->links('pagination::custom') }}
             </div>
         </div>
     </div>
@@ -206,6 +280,10 @@
             const deleteIdDisplay = document.getElementById('deleteIdDisplay');
             const deleteNamaDisplay = document.getElementById('deleteNamaDisplay');
             const confirmDeleteModalEl = document.getElementById('confirmDeleteModal');
+            const searchForm = document.getElementById('karyawanSearchForm');
+            const searchInput = document.getElementById('karyawanSearchInput');
+            const clearSearchButton = document.getElementById('karyawanClearSearchButton');
+            const jabatanFilter = document.getElementById('jabatanFilter');
 
             const statsTotalKaryawan = document.getElementById('statsTotalKaryawan');
             const statsKaryawanAktif = document.getElementById('statsKaryawanAktif');
@@ -271,6 +349,15 @@
                 });
             }
 
+            function attachPaginationLinks() {
+                document.querySelectorAll('.pagination-link').forEach(function (link) {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        reloadKaryawanList(this.href);
+                    });
+                });
+            }
+
             function reloadKaryawanList(url) {
                 if (!tableBody || !paginationContainer) {
                     return;
@@ -284,15 +371,28 @@
                         'Accept': 'application/json',
                     },
                 }).then(function (response) {
+                    console.log('Response status:', response.status);
+                    
                     if (!response.ok) {
-                        throw new Error('Gagal memuat data karyawan');
+                        return response.text().then(function (text) {
+                            console.log('Error response:', text);
+                            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                        });
                     }
                     return response.json();
                 }).then(function (json) {
-                    if (!json || !json.success || !json.data) {
-                        return;
+                    console.log('JSON response:', json);
+                    
+                    if (!json || !json.success) {
+                        const message = json?.message || 'Format respons tidak valid';
+                        throw new Error(message);
                     }
 
+                    if (!json.data) {
+                        throw new Error('Data tidak ditemukan dalam respons');
+                    }
+
+                    // Update content immediately without loading state
                     if (json.data.rows) {
                         tableBody.innerHTML = json.data.rows;
                     }
@@ -304,15 +404,87 @@
                         updateStats(json.data.stats);
                     }
 
+                    // Re-attach event listeners
                     attachDeleteButtons();
+                    attachPaginationLinks();
                 }).catch(function (error) {
+                    console.error('AJAX Error:', error);
+                    
+                    // Only show error state, not loading state
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                <i class="fas fa-exclamation-triangle fa-2x text-danger mb-2"></i>
+                                <p class="text-danger mb-0">Gagal memuat data. Silakan coba lagi.</p>
+                                <small class="text-muted">${error.message}</small>
+                                <button class="btn btn-sm btn-outline-primary mt-2" onclick="reloadKaryawanList('${targetUrl}')">
+                                    <i class="fas fa-redo me-1"></i>Coba Lagi
+                                </button>
+                            </td>
+                        </tr>
+                    `;
                     if (typeof window.showNotification === 'function') {
                         window.showNotification('error', 'Gagal', error.message || 'Gagal memuat ulang data karyawan.');
                     }
                 });
             }
 
+            // Handle search form submission
+            if (searchForm) {
+                searchForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const formData = new FormData(searchForm);
+                    const params = new URLSearchParams(formData);
+                    const url = baseUrl + '?' + params.toString();
+                    reloadKaryawanList(url);
+                });
+            }
+
+            // Handle jabatan filter change - auto search when changed
+            if (jabatanFilter) {
+                jabatanFilter.addEventListener('change', function () {
+                    if (searchForm) {
+                        searchForm.dispatchEvent(new Event('submit'));
+                    }
+                });
+            }
+
+            // Clear search functionality
+            function updateClearButtonVisibility() {
+                if (searchInput && clearSearchButton) {
+                    if (searchInput.value.trim() !== '') {
+                        clearSearchButton.style.display = 'block';
+                    } else {
+                        clearSearchButton.style.display = 'none';
+                    }
+                }
+            }
+
+            // Clear search button event listener - now triggers search
+            if (clearSearchButton) {
+                clearSearchButton.addEventListener('click', function () {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        updateClearButtonVisibility();
+                        // Trigger search form submission after clearing
+                        if (searchForm) {
+                            searchForm.dispatchEvent(new Event('submit'));
+                        }
+                    }
+                });
+            }
+
+            // Search input event listener - only update clear button visibility
+            searchInput.addEventListener('input', function () {
+                updateClearButtonVisibility();
+            });
+
+            // Initialize clear button visibility
+            updateClearButtonVisibility();
+
+            // Initial attachment of event listeners
             attachDeleteButtons();
+            attachPaginationLinks();
 
             if (deleteForm) {
                 deleteForm.addEventListener('submit', function (e) {

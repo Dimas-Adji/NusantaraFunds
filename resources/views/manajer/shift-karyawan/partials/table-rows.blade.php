@@ -15,7 +15,7 @@
         <td>{{ (int)($shift->karyawans_count ?? 0) }}</td>
         <td class="text-center">
             <div class="d-flex justify-content-center gap-1">
-                <a href="{{ $isOwner ? route('owner.shift-karyawan.karyawan', $shift) : route('manajer.shift-karyawan.karyawan', $shift) }}" class="btn btn-sm btn-outline-info" title="Detail Shift">
+                <a href="{{ $isOwner ? route('owner.shift-karyawan.show', $shift) : route('manajer.shift-karyawan.show', $shift) }}" class="btn btn-sm btn-outline-info" title="Detail Shift">
                     <i class="fas fa-eye"></i>
                 </a>
                 @unless($isOwner)

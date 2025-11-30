@@ -69,8 +69,8 @@
                                 <textarea id="keterangan_shift" name="keterangan_shift" rows="3" class="form-control" placeholder="Contoh: Shift pagi, shift malam, lembur, dll.">{{ old('keterangan_shift', $shift->keterangan_shift) }}</textarea>
                             </div>
                             <div class="mt-3 d-flex justify-content-end">
-                                <button type="submit" class="btn text-white border-0 shadow-sm px-4 py-2"
-                                        style="background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%); border-radius: 8px; font-weight: 500;">
+                                <button type="submit" id="submitBtn" class="btn text-white border-0 shadow-sm px-4 py-2"
+                                        style="background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%); border-radius: 8px; font-weight: 500;" disabled>
                                     <i class="fas fa-save me-2"></i>Simpan Perubahan
                                 </button>
                             </div>
@@ -86,16 +86,88 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var form = document.getElementById('shiftEditForm');
-            if (!form) {
+            var submitBtn = document.getElementById('submitBtn');
+            
+            if (!form || !submitBtn) {
                 return;
             }
 
+            // Store original values
+            var originalValues = {
+                nama_shift: '{{ $shift->nama_shift }}',
+                jam_masuk: '{{ \Carbon\Carbon::parse($shift->jam_masuk)->format('H:i') }}',
+                jam_keluar: '{{ \Carbon\Carbon::parse($shift->jam_keluar)->format('H:i') }}',
+                keterangan_shift: '{{ $shift->keterangan_shift ?? '' }}',
+                hari: @json($selectedDays ?? [])
+            };
+
+            // Function to check if form has changes
+            function hasChanges() {
+                var currentValues = {
+                    nama_shift: (document.getElementById('nama_shift')?.value || '').trim(),
+                    jam_masuk: (document.getElementById('jam_masuk')?.value || '').trim(),
+                    jam_keluar: (document.getElementById('jam_keluar')?.value || '').trim(),
+                    keterangan_shift: (document.getElementById('keterangan_shift')?.value || '').trim(),
+                    hari: Array.prototype.slice.call(document.querySelectorAll('input[name="hari[]"]:checked'))
+                        .map(function(el) { return el.value; })
+                };
+
+                // Check each field for changes
+                if (currentValues.nama_shift !== originalValues.nama_shift) return true;
+                if (currentValues.jam_masuk !== originalValues.jam_masuk) return true;
+                if (currentValues.jam_keluar !== originalValues.jam_keluar) return true;
+                if (currentValues.keterangan_shift !== originalValues.keterangan_shift) return true;
+                
+                // Check hari array (sort both arrays for comparison)
+                var sortedOriginal = [...originalValues.hari].sort();
+                var sortedCurrent = [...currentValues.hari].sort();
+                if (sortedOriginal.length !== sortedCurrent.length) return true;
+                for (var i = 0; i < sortedOriginal.length; i++) {
+                    if (sortedOriginal[i] !== sortedCurrent[i]) return true;
+                }
+
+                return false;
+            }
+
+            // Function to update submit button state
+            function updateSubmitButton() {
+                var changed = hasChanges();
+                submitBtn.disabled = !changed;
+                
+                if (changed) {
+                    submitBtn.style.opacity = '1';
+                    submitBtn.style.cursor = 'pointer';
+                } else {
+                    submitBtn.style.opacity = '0.6';
+                    submitBtn.style.cursor = 'not-allowed';
+                }
+            }
+
+            // Add event listeners to all form inputs
+            document.getElementById('nama_shift').addEventListener('input', updateSubmitButton);
+            document.getElementById('jam_masuk').addEventListener('change', updateSubmitButton);
+            document.getElementById('jam_keluar').addEventListener('change', updateSubmitButton);
+            document.getElementById('keterangan_shift').addEventListener('input', updateSubmitButton);
+            
+            // Add event listeners to checkboxes
+            document.querySelectorAll('input[name="hari[]"]').forEach(function(checkbox) {
+                checkbox.addEventListener('change', updateSubmitButton);
+            });
+
+            // Initial button state
+            updateSubmitButton();
+
+            // Form submission handler
             form.addEventListener('submit', function (e) {
                 if (form.dataset.confirmed === 'true') {
                     return;
                 }
 
                 e.preventDefault();
+
+                if (!hasChanges()) {
+                    return; // Don't submit if no changes
+                }
 
                 var nama = (document.getElementById('nama_shift')?.value || '').trim() || '-';
                 var jamMasuk = (document.getElementById('jam_masuk')?.value || '').trim() || '-';

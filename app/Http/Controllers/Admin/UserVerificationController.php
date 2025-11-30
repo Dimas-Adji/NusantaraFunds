@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -84,6 +85,87 @@ class UserVerificationController extends Controller
         ]);
     }
 
+    public function directReject(Request $request, User $user): RedirectResponse
+    {
+        if ($user->is_deleted) {
+            return back()->withErrors(['status' => __('User tidak ditemukan atau sudah dihapus.')]);
+        }
+
+        if ($user->status_verifikasi !== User::STATUS_PENDING) {
+            return back()->withErrors(['status' => __('Hanya user dengan status pending yang bisa ditolak.')]);
+        }
+
+        $alasanPenolakan = $request->query('alasan_penolakan');
+        if (!$alasanPenolakan) {
+            return back()->withErrors(['status' => __('Alasan penolakan wajib diisi.')]);
+        }
+
+        // Direct reject without verification
+        $user->status_verifikasi = User::STATUS_REJECTED;
+        $user->alasan_penolakan = $alasanPenolakan;
+        $user->tanggal_verifikasi = now();
+        $user->id_admin_verifikasi = auth()->id();
+
+        $user->save();
+
+        $message = __('Akun :name berhasil ditolak.', ['name' => $user->full_name]);
+        $subject = 'Akun Anda tidak disetujui';
+        $body = 'Halo ' . $user->full_name . ",\n\nMohon maaf, akun Anda di NusantaraFunds tidak disetujui oleh admin.\nAlasan: " . $user->alasan_penolakan . "\n\nJika Anda merasa ini keliru, silakan hubungi admin.";
+
+        Mail::raw($body, function ($mail) use ($user, $subject): void {
+            $mail->to($user->email, $user->full_name)
+                ->subject($subject);
+        });
+
+        return redirect()
+            ->route('admin.user-verification.show', $user)
+            ->with('verification_result', User::STATUS_REJECTED)
+            ->with('success', $message);
+    }
+
+    public function directApprove(Request $request, User $user): RedirectResponse
+    {
+        if ($user->is_deleted) {
+            return back()->withErrors(['status' => __('User tidak ditemukan atau sudah dihapus.')]);
+        }
+
+        if ($user->status_verifikasi !== User::STATUS_PENDING) {
+            return back()->withErrors(['status' => __('Hanya user dengan status pending yang bisa disetujui.')]);
+        }
+
+        $role = $request->query('role');
+        if (!$role || !in_array($role, [User::ROLE_ADMIN, User::ROLE_OWNER, User::ROLE_MANAJER, User::ROLE_KASIR])) {
+            return back()->withErrors(['status' => __('Role tidak valid.')]);
+        }
+
+        // Direct approve without verification
+        $user->role = $role;
+        $user->status_verifikasi = User::STATUS_APPROVED;
+        $user->alasan_penolakan = null;
+        $user->tanggal_verifikasi = now();
+        $user->id_admin_verifikasi = auth()->id();
+
+        if (is_null($user->email_verified_at)) {
+            $user->email_verified_at = now();
+        }
+
+        $user->save();
+
+        $message = __('Akun :name berhasil disetujui.', ['name' => $user->full_name]);
+        $subject = 'Akun Anda telah disetujui';
+        $body = 'Halo ' . $user->full_name . ",\n\nAkun Anda di NusantaraFunds telah disetujui oleh admin. Anda sudah dapat mengakses dashboard sesuai role Anda.\n\nTerima kasih.";
+
+        Mail::raw($body, function ($mail) use ($user, $subject): void {
+            $mail->to($user->email, $user->full_name)
+                ->subject($subject);
+        });
+
+        return redirect()
+            ->route('admin.user-verification.show', $user)
+            ->with('verification_result', User::STATUS_APPROVED)
+            ->with('success', $message);
+    }
+
     public function updateStatus(Request $request, User $user): RedirectResponse
     {
         if ($user->is_deleted) {
@@ -110,11 +192,29 @@ class UserVerificationController extends Controller
             : null;
         $user->tanggal_verifikasi = now();
         $user->id_admin_verifikasi = auth()->id();
+
+        if ($validated['status'] === User::STATUS_APPROVED && is_null($user->email_verified_at)) {
+            $user->email_verified_at = now();
+        }
+
         $user->save();
 
         $message = $validated['status'] === User::STATUS_APPROVED
             ? __('Akun :name berhasil disetujui.', ['name' => $user->full_name])
             : __('Akun :name berhasil ditolak.', ['name' => $user->full_name]);
+
+        $subject = $validated['status'] === User::STATUS_APPROVED
+            ? 'Akun Anda telah disetujui'
+            : 'Akun Anda tidak disetujui';
+
+        $body = $validated['status'] === User::STATUS_APPROVED
+            ? 'Halo ' . $user->full_name . ",\n\nAkun Anda di NusantaraFunds telah disetujui oleh admin. Anda sudah dapat mengakses dashboard sesuai role Anda.\n\nTerima kasih."
+            : 'Halo ' . $user->full_name . ",\n\nMohon maaf, akun Anda di NusantaraFunds tidak disetujui oleh admin." . ($user->alasan_penolakan ? "\nAlasan: " . $user->alasan_penolakan : '') . "\n\nJika Anda merasa ini keliru, silakan hubungi admin.";
+
+        Mail::raw($body, function ($mail) use ($user, $subject): void {
+            $mail->to($user->email, $user->full_name)
+                ->subject($subject);
+        });
 
         return redirect()
             ->route('admin.user-verification.show', $user)

@@ -32,7 +32,7 @@
         @if ($tanggalAwal && $tanggalAkhir)
             <div class="row g-3 mb-3">
                 <div class="col-12">
-                    <div class="card border-0 shadow-sm">
+                    <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
                         <div class="card-body">
                             <h5 class="card-title mb-3"><i class="fas fa-list me-2"></i>Rincian Pendapatan &amp; Pengeluaran ({{ $tanggalAwal }} s.d. {{ $tanggalAkhir }})</h5>
 
@@ -101,7 +101,7 @@
 
             <div class="row g-3">
                 <div class="col-12">
-                    <div class="card border-0 shadow-sm">
+                    <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.4s;">
                         <div class="card-body">
                             <h5 class="card-title mb-3"><i class="fas fa-users me-2"></i>Rincian Gaji Karyawan ({{ $periodeLabel ?? '-' }})</h5>
 
@@ -161,7 +161,7 @@
 
             <div class="row g-3 mt-3">
                 <div class="col-12">
-                    <div class="card border-0 shadow-sm">
+                    <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.5s;">
                         <div class="card-body">
                             <h5 class="card-title mb-3">
                                 <i class="fas fa-calculator me-2"></i>Rekap Akhir Laba / Rugi
@@ -202,10 +202,11 @@
                 </div>
             </div>
 
+            
             @if ($labaRugi > 0 && $pembagianLaba)
                 <div class="row g-3 mt-3">
                     <div class="col-12">
-                        <div class="card border-0 shadow-sm">
+                        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.6s;">
                             <div class="card-body">
                                 <h5 class="card-title mb-3">
                                     <i class="fas fa-chart-pie me-2"></i>Pembagian Laba Bersih
@@ -303,7 +304,7 @@
 
             <div class="row g-3 mt-3">
                 <div class="col-12">
-                    <div class="card border-0 shadow-sm">
+                    <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.7s;">
                         <div class="card-body text-center">
                             <form id="rekapLabaRugiForm" method="POST" action="{{ route('manajer.rekap-laba-rugi.store') }}" class="d-inline">
                                 @csrf
@@ -326,3 +327,14 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const labaRugi = {{ $labaRugi ?? 0 }};
+    const form = document.getElementById('rekapLabaRugiForm');
+    
+    if (!form || labaRugi <= 0) return;
+});
+</script>
+@endpush

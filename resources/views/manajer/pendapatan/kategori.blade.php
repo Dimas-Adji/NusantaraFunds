@@ -120,6 +120,9 @@
 
                 const csrfTokenEl = document.querySelector('meta[name="csrf-token"]');
                 const csrfToken = csrfTokenEl ? csrfTokenEl.getAttribute('content') : '';
+                
+                // Debug: Log CSRF token to console
+                console.log('CSRF Token:', csrfToken ? 'Found' : 'Not found');
 
                 function reindexRows() {
                     if (!tableBody) {
@@ -317,6 +320,12 @@
                         e.preventDefault();
 
                         const formData = new FormData(createForm);
+                        
+                        // Ensure CSRF token is included
+                        if (csrfToken && !formData.get('_token')) {
+                            formData.append('_token', csrfToken);
+                        }
+                        
                         const submitBtn = createForm.querySelector('button[type="submit"]');
                         if (submitBtn) {
                             submitBtn.disabled = true;
@@ -356,6 +365,7 @@
                                             <td></td>
                                             <td>
                                                 <form method="POST" action="${updateUrl}" class="kategori-pendapatan-update-form">
+                                                    <input type="hidden" name="_token" value="${csrfToken}">
                                                     <input type="hidden" name="_method" value="PUT">
                                                     <div class="input-group input-group-sm">
                                                         <input type="text" name="nama_kategori" class="form-control" value="${data.data.nama_kategori}">
@@ -367,6 +377,7 @@
                                             </td>
                                             <td class="text-center">
                                                 <form method="POST" action="${deleteUrl}" class="d-inline form-delete-kategori-pendapatan">
+                                                    <input type="hidden" name="_token" value="${csrfToken}">
                                                     <input type="hidden" name="_method" value="DELETE">
                                                     <button type="submit" class="btn btn-sm btn-outline-danger">
                                                         <i class="fas fa-trash"></i>

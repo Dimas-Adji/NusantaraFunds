@@ -1,0 +1,318 @@
+/* Dashboard Kasir Styles */
+
+.dashboard-page {
+    background-color: #f8f9fa;
+}
+
+
+/* Stat Cards */
+
+.stat-card {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card .card-body {
+    padding: 1.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.stat-change {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.stat-change.positive {
+    color: #28a745;
+}
+
+.stat-change.negative {
+    color: #dc3545;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    opacity: 0.2;
+}
+
+
+/* Card Colors */
+
+.stat-card.sales {
+    background-color: #e6f7ff;
+    border-left: 4px solid #1890ff;
+}
+
+.stat-card.transactions {
+    background-color: #fff7e6;
+    border-left: 4px solid #faad14;
+}
+
+.stat-card.customers {
+    background-color: #f6ffed;
+    border-left: 4px solid #52c41a;
+}
+
+.stat-card.debt {
+    background-color: #fff1f0;
+    border-left: 4px solid #ff4d4f;
+}
+
+
+/* Quick Actions */
+
+.quick-actions-header {
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.quick-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+    background-color: #fff;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: inherit;
+}
+
+.quick-action-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.quick-action-card.add .quick-action-icon {
+    background-color: #1890ff;
+}
+
+.quick-action-card.customer .quick-action-icon {
+    background-color: #52c41a;
+}
+
+.quick-action-card.debt .quick-action-icon {
+    background-color: #ff4d4f;
+}
+
+.quick-action-card.history .quick-action-icon {
+    background-color: #faad14;
+}
+
+.quick-action-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.quick-action-desc {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+
+/* Tables */
+
+.recent-transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-transactions-table th {
+    background-color: #f8f9fa;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.recent-transactions-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+.recent-transactions-table tr:last-child td {
+    border-bottom: none;
+}
+
+.recent-transactions-table tr:hover td {
+    background-color: #f8f9fa;
+}
+
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background-color: #e6f7ff;
+    color: #1890ff;
+}
+
+.status-badge.pending {
+    background-color: #fff7e6;
+    color: #faad14;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: #6c757d;
+    padding: 0.25rem;
+    margin: 0 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.action-btn:hover {
+    color: #1890ff;
+}
+
+
+/* Menu Items */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 1rem;
+}
+
+.menu-item-details {
+    flex: 1;
+}
+
+.menu-item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.menu-item-meta {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.menu-item-price {
+    font-weight: 600;
+    color: #1890ff;
+    margin-right: 0.5rem;
+}
+
+.menu-item-category {
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.menu-item-category.food {
+    background-color: #fff7e6;
+    color: #faad14;
+}
+
+.menu-item-category.drink {
+    background-color: #e6f7ff;
+    color: #1890ff;
+}
+
+.menu-item-sales {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #52c41a;
+}
+
+
+/* Chart Container */
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+
+/* Responsive Adjustments */
+
+@media (max-width: 768px) {
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .recent-transactions-table th,
+    .recent-transactions-table td {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+    .stat-card .card-body {
+        padding: 1rem;
+    }
+}

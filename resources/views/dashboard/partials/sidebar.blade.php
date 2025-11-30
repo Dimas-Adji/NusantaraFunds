@@ -23,19 +23,15 @@
                             <span class="nav-link-text">{{ $item['label'] }}</span>
                             <i class="fas fa-chevron-down ms-auto sidebar-dropdown-icon"></i>
                         </a>
-                        <div class="collapse sidebar-dropdown-menu {{ $item['active'] ? 'show' : '' }}" id="{{ $dropdownId }}">
-                            <ul class="nav flex-column">
-                                @foreach ($children as $child)
-                                    <li class="nav-item">
-                                        <a href="{{ $child['route'] }}" class="nav-link {{ !empty($child['active']) ? 'active' : '' }}">
-                                            @if (!empty($child['icon'] ?? null))
-                                                <i class="{{ $child['icon'] }}"></i>
-                                            @endif
-                                            <span class="nav-link-text">{{ $child['label'] }}</span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
+                        <div class="collapse sidebar-collapse {{ $item['active'] ? 'show' : '' }}" id="{{ $dropdownId }}">
+                            @foreach ($children as $child)
+                                <a href="{{ $child['route'] }}" class="nav-link {{ !empty($child['active']) ? 'active' : '' }}">
+                                    @if (!empty($child['icon'] ?? null))
+                                        <i class="{{ $child['icon'] }}"></i>
+                                    @endif
+                                    <span class="nav-link-text">{{ $child['label'] }}</span>
+                                </a>
+                            @endforeach
                         </div>
                     @else
                         <a href="{{ $item['route'] }}" class="nav-link {{ $item['active'] ? 'active' : '' }}">

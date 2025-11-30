@@ -1,0 +1,142 @@
+/* Card styles */
+
+.menu-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.menu-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card .card-title {
+    font-size: 0.95rem;
+    line-height: 1.3;
+    min-height: 40px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.menu-card .card-category {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.menu-card .card-price {
+    font-size: 0.9rem;
+}
+
+.menu-card .card-stock {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.menu-card .btn-group {
+    margin-top: auto;
+}
+
+
+/* Category grouping */
+
+.category-group {
+    margin-bottom: 2rem;
+}
+
+.category-header {
+    background-color: #f8f9fa;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+}
+
+
+/* Ensure consistent card heights */
+
+#menuCardContainer {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#menuCardContainer>.col-xl-3 {
+    display: flex;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .menu-card {
+        margin-bottom: 20px;
+    }
+    .category-group {
+        margin-bottom: 1.5rem;
+    }
+}
+
+
+/* View toggle buttons */
+
+.btn-view-toggle.active {
+    background-color: #3498db;
+    color: white !important;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 20px;
+    }
+}
+
+
+/* Dropdown view selector styles */
+
+#viewDropdown {
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.view-option.active {
+    background-color: #f8f9fa;
+    color: #3498db;
+    font-weight: 500;
+}
+
+.view-option i {
+    width: 20px;
+    text-align: center;
+}
+
+.dropdown-menu {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 5px 0;
+}
+
+.dropdown-item {
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin: 2px 5px;
+    width: auto;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #3498db;
+}

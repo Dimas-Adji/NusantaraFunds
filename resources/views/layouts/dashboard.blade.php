@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <link rel="stylesheet" href="{{ asset('php/assets/css/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('php/assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <style>
         :root {
             --primary: #2c3e50;
@@ -86,7 +86,60 @@
             .sfl { animation: slideFromLeft 0.6s ease-out; }
         }
 
-        .sidebar .sidebar-dropdown-menu { left: auto; right: 100%; }
+        .sidebar .sidebar-dropdown-menu { position: relative; width: 100%; }
+
+        /* Ensure dropdown menu is visible when expanded */
+        .sidebar .sidebar-dropdown-menu.show {
+            display: block !important;
+            height: auto !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        /* Dropdown menu links visibility */
+        .sidebar .sidebar-dropdown-menu .nav-link {
+            background-color: #23313f;
+            font-size: 0.9rem;
+            display: flex !important;
+            align-items: center;
+            padding: 0.75rem 1rem 0.75rem 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            width: 100%;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            margin-left: 1.25rem; /* Set to 1.25rem for perfect alignment */
+        }
+
+        .sidebar .sidebar-dropdown-menu .nav-link:hover,
+        .sidebar .sidebar-dropdown-menu .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-left: 4px solid var(--secondary);
+            transform: translateX(5px);
+            margin-left: calc(1.25rem - 4px); /* Adjusted for new margin */
+        }
+
+        /* Force Bootstrap collapse to show content */
+        .sidebar .sidebar-dropdown-menu.collapse.show {
+            display: block !important;
+        }
+
+        .sidebar .sidebar-dropdown-menu.collapsing {
+            display: block !important;
+        }
+
+        /* Ensure all child elements are visible when dropdown is shown */
+        .sidebar .sidebar-dropdown-menu.show .nav-item,
+        .sidebar .sidebar-dropdown-menu.show ul,
+        .sidebar .sidebar-dropdown-menu.show li {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
 
         .sidebar::-webkit-scrollbar { width: 6px; }
         .sidebar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
@@ -191,16 +244,6 @@
         .sidebar.mini .nav-link { text-align: center; padding: 0.8rem; justify-content: center; }
 
         .sidebar-collapse .nav-link { background-color: #23313f; font-size: 0.9rem; }
-
-        .sidebar .sidebar-dropdown-menu .nav-link {
-            background-color: #23313f;
-            font-size: 0.9rem;
-        }
-
-        .sidebar .sidebar-dropdown-menu .nav-link:hover,
-        .sidebar .sidebar-dropdown-menu .nav-link.active {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
 
         .sidebar .sidebar-dropdown-toggle::after { display: none; }
         .sidebar .sidebar-dropdown-toggle .sidebar-dropdown-icon {
@@ -400,6 +443,29 @@
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #d35400; }
+
+        /* Pagination icon fixes */
+        .pagination .page-link i.fas {
+            font-size: 0.75em !important;
+            line-height: 1 !important;
+            width: auto !important;
+            height: auto !important;
+        }
+        
+        .pagination .page-link {
+            font-size: 0.875rem !important;
+            padding: 0.5rem 0.75rem !important;
+        }
+        
+        .pagination .page-link i {
+            font-size: 0.7em !important;
+        }
+        
+        /* Override any large icon styles */
+        .pagination .fa-chevron-left,
+        .pagination .fa-chevron-right {
+            font-size: 0.7em !important;
+        }
     </style>
     @stack('styles')
 </head>
@@ -418,6 +484,7 @@
             'laporan keuangan' => 'Laporan Keuangan',
             'rekap laba rugi' => 'Rekap Laba Rugi',
             'modal usaha' => 'Modal Usaha',
+            'user profit share' => 'User Profit Share',
             'pembelian bahan' => 'Pembelian Bahan',
             'transaksi' => 'Transaksi Kasir',
             'menu' => 'Menu',
@@ -426,6 +493,7 @@
             'absensi' => 'Absensi',
             'stok bahan' => 'Stok Bahan',
             'verifikasi user' => 'Verifikasi Pengguna',
+            'pengaturan' => 'Pengaturan Profil',
         ];
 
         $pageSubtitles = [
@@ -435,6 +503,7 @@
             'laporan keuangan' => 'Ringkasan pendapatan dan pengeluaran harian serta akses rekap laba rugi.',
             'rekap laba rugi' => 'Laporan laba rugi lengkap termasuk gaji karyawan pada periode tertentu.',
             'modal usaha' => 'Pengelolaan saldo modal usaha untuk menopang seluruh pengeluaran.',
+            'user profit share' => 'Data pembagian profit untuk setiap user owner dan manajer',
             'pembelian bahan' => 'Pencatatan dan riwayat pembelian bahan baku.',
             'transaksi' => 'Pencatatan transaksi penjualan kasir dan riwayatnya',
             'menu' => 'Kelola daftar menu dan kategorinya',
@@ -443,6 +512,7 @@
             'absensi' => 'Rekap dan pemantauan absensi karyawan',
             'stok bahan' => 'Monitoring dan pengelolaan stok bahan baku',
             'verifikasi user' => 'Kelola dan verifikasi akun baru yang didaftarkan oleh pengguna.',
+            'pengaturan' => 'Kelola informasi profil akun dan pengaturan keamanan pribadi.',
         ];
 
         $pageIcons = [
@@ -452,6 +522,7 @@
             'laporan keuangan' => 'fas fa-chart-bar',
             'rekap laba rugi' => 'fas fa-money-bill-wave',
             'modal usaha' => 'fas fa-wallet',
+            'user profit share' => 'fas fa-handshake',
             'pembelian bahan' => 'fas fa-cart-plus',
             'transaksi' => 'fas fa-cash-register',
             'menu' => 'fas fa-utensils',
@@ -460,6 +531,7 @@
             'absensi' => 'fas fa-user-clock',
             'stok bahan' => 'fas fa-box',
             'verifikasi user' => 'fas fa-user-check',
+            'pengaturan' => 'fas fa-user-cog',
         ];
 
         $headerIcon = trim($__env->yieldContent('header_icon'));
@@ -491,7 +563,7 @@
             [
                 'label' => 'Dashboard',
                 'icon' => 'fas fa-home',
-                'route' => $dashboardRoutes[$role] ?? route('dashboard'),
+                'route' => $dashboardRoutes[$role] ?? route('admin.dashboard'),
                 'active' => request()->routeIs(($role !== 'default' ? $role . '.' : '') . 'dashboard') || request()->routeIs('dashboard'),
             ],
             [
@@ -540,11 +612,11 @@
                 'label' => 'Laporan',
                 'icon' => 'fas fa-file-invoice-dollar',
                 'route' => '#',
-                'active' => request()->routeIs('manajer.laporan-keuangan')
+                'active' => request()->routeIs('manajer.laporan-keuangan.*')
                     || request()->routeIs('manajer.rekap-laba-rugi')
                     || request()->routeIs('manajer.modal')
-                    || request()->routeIs('manajer.user-profit-share')
-                    || request()->routeIs('owner.laporan-keuangan')
+                    || request()->routeIs('manajer.user-profit-share*')
+                    || request()->routeIs('owner.laporan-keuangan.*')
                     || request()->routeIs('owner.rekap-laba-rugi')
                     || request()->routeIs('owner.modal')
                     || request()->routeIs('owner.user-profit-share'),
@@ -554,9 +626,9 @@
                         'label' => 'Laporan Keuangan',
                         'icon' => 'fas fa-chart-bar',
                         'route' => $role === 'manajer'
-                            ? route('manajer.laporan-keuangan')
-                            : ($role === 'owner' ? route('owner.laporan-keuangan') : '#'),
-                        'active' => request()->routeIs('manajer.laporan-keuangan') || request()->routeIs('owner.laporan-keuangan'),
+                            ? route('manajer.laporan-keuangan.index')
+                            : ($role === 'owner' ? route('owner.laporan-keuangan.index') : '#'),
+                        'active' => request()->routeIs('manajer.laporan-keuangan.*') || request()->routeIs('owner.laporan-keuangan.*'),
                     ],
                     [
                         'label' => 'Rekap Laba Rugi',
@@ -578,9 +650,9 @@
                         'label' => 'User Profit Share',
                         'icon' => 'fas fa-handshake',
                         'route' => $role === 'manajer'
-                            ? route('manajer.user-profit-share')
-                            : ($role === 'owner' ? route('owner.user-profit-share') : '#'),
-                        'active' => request()->routeIs('manajer.user-profit-share') || request()->routeIs('owner.user-profit-share'),
+                            ? route('manajer.user-profit-share.index')
+                            : ($role === 'owner' ? route('owner.modal') : '#'),
+                        'active' => request()->routeIs('manajer.user-profit-share*') || request()->routeIs('owner.user-profit-share'),
                     ],
                 ],
             ],
@@ -628,6 +700,8 @@
                 'active' => request()->routeIs('manajer.bahan-baku*')
                     || request()->routeIs('manajer.pembelian-bahan*')
                     || request()->routeIs('manajer.pemakaian-bahan*')
+                    || request()->routeIs('manajer.stok-harian*')
+                    || request()->routeIs('manajer.stok-rekonsiliasi')
                     || request()->routeIs('owner.bahan-baku*')
                     || request()->routeIs('owner.pembelian-bahan*'),
                 'visible' => in_array($role, ['manajer', 'owner'], true),
@@ -639,6 +713,18 @@
                             ? route('manajer.bahan-baku')
                             : ($role === 'owner' ? route('owner.bahan-baku') : '#'),
                         'active' => request()->routeIs('manajer.bahan-baku') || request()->routeIs('owner.bahan-baku'),
+                    ],
+                    [
+                        'label' => 'Stok Harian',
+                        'icon' => 'fas fa-clipboard-list',
+                        'route' => $role === 'manajer' ? route('manajer.stok-harian.index') : '#',
+                        'active' => request()->routeIs('manajer.stok-harian*'),
+                    ],
+                    [
+                        'label' => 'Rekonsiliasi Stok',
+                        'icon' => 'fas fa-balance-scale',
+                        'route' => $role === 'manajer' ? route('manajer.stok-rekonsiliasi') : '#',
+                        'active' => request()->routeIs('manajer.stok-rekonsiliasi'),
                     ],
                     [
                         'label' => 'Pembelian',
@@ -674,7 +760,7 @@
             ],
             [
                 'label' => 'Pengaturan',
-                'icon' => 'fas fa-cog',
+                'icon' => 'fas fa-user-cog',
                 'route' => route('settings.index'),
                 'active' => request()->routeIs('settings.*'),
             ],
@@ -720,6 +806,46 @@
             </div>
 
             @yield('content')
+        </div>
+    </div>
+
+    <!-- Global Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalTitle">Konfirmasi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmModalMessage">Apakah Anda yakin?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="confirmModalButton">Ya, lanjutkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Berhasil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-check-circle text-success fs-1 mb-3"></i>
+                        <p id="successModalMessage">Operasi berhasil</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -771,10 +897,23 @@
                 });
 
                 toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    // Handle normal sidebar mode
                     if (!sidebar.classList.contains('mini')) {
+                        if (target.classList.contains('show')) {
+                            collapse.hide();
+                            toggle.classList.remove('show');
+                            toggle.setAttribute('aria-expanded', 'false');
+                        } else {
+                            collapse.show();
+                            toggle.classList.add('show');
+                            toggle.setAttribute('aria-expanded', 'true');
+                        }
                         return;
                     }
-                    e.preventDefault();
+
+                    // Handle mini sidebar mode (existing code)
                     e.stopPropagation();
 
                     if (this.classList.contains('show')) {

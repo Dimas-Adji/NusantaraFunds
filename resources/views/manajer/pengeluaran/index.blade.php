@@ -30,7 +30,10 @@
                             <i class="fas fa-money-bill-wave text-danger"></i>
                         </div>
                         <h3 class="fw-bold mb-0">
-                            <span id="totalHarianValue">Rp {{ number_format($statsHarian->total_harian, 0, ',', '.') }}</span>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Rp</span>
+                                <span class="text-end" id="totalHarianValue">{{ number_format($statsHarian->total_harian, 0, ',', '.') }}</span>
+                            </div>
                         </h3>
                         <small class="text-muted" id="currentDateText">{{ $currentDate }}</small>
                     </div>
@@ -58,7 +61,10 @@
                             <i class="fas fa-calculator text-warning"></i>
                         </div>
                         <h3 class="fw-bold mb-0">
-                            <span id="rataTransaksiValue">Rp {{ number_format($statsHarian->rata_transaksi, 0, ',', '.') }}</span>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Rp</span>
+                                <span class="text-end" id="rataTransaksiValue">{{ number_format($statsHarian->rata_transaksi, 0, ',', '.') }}</span>
+                            </div>
                         </h3>
                         <small class="text-muted">Per transaksi</small>
                     </div>
@@ -108,6 +114,11 @@
                                            style="padding: 10px;"
                                            placeholder="Cari pengeluaran..."
                                            value="{{ $searchQuery }}">
+                                    <button class="position-absolute end-0 top-50 translate-middle-y"
+                                            style="margin-right: 45px; width: 35px; height: 35px; z-index: 10; padding: 2px; display: none; background: none; border: none; color: #6c757d; font-size: 16px;"
+                                            type="button" id="clearSearchButton" title="Hapus pencarian">
+                                        ×
+                                    </button>
                                     <button class="btn btn-primary rounded-circle position-absolute end-0 top-50 translate-middle-y"
                                             style="margin-right: 5px; width: 35px; height: 35px; z-index: 10; padding: 2px;"
                                             type="submit" id="searchButton">
@@ -188,10 +199,9 @@
                     </table>
                 </div>
             </div>
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex justify-content-end" id="paginationContainer">
-                    {{ $pengeluaranList->links() }}
-                </div>
+            
+            <div class="card-footer bg-white border-0 py-3" id="paginationContainer">
+                {{ $pengeluaranList->links('pagination::custom') }}
             </div>
         </div>
 
@@ -337,6 +347,8 @@
         const pengeluaranTableBody = document.getElementById('pengeluaranTableBody');
         const paginationContainer = document.getElementById('paginationContainer');
         const filterDropdownBtn = document.getElementById('filterDropdown');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchButton = document.getElementById('clearSearchButton');
 
         function updatePeriodButtonsUI() {
             if (!periodInput) {
@@ -435,7 +447,10 @@
                     }
 
                     if (typeof data.data.pagination === 'string') {
-                        paginationContainer.innerHTML = data.data.pagination;
+                        const paginationContainer = document.getElementById('paginationContainer');
+                        if (paginationContainer) {
+                            paginationContainer.innerHTML = data.data.pagination;
+                        }
                     }
 
                     attachDeleteHandlers();
@@ -446,34 +461,6 @@
                         window.showNotification('error', 'Error', 'Terjadi kesalahan saat memuat data pengeluaran.');
                     }
                 });
-        }
-
-        function attachPaginationHandlers() {
-            if (!paginationContainer) {
-                return;
-            }
-
-            const links = paginationContainer.querySelectorAll('a');
-            if (!links.length) {
-                return;
-            }
-
-            links.forEach(function (link) {
-                if (link.dataset.ajaxBound === '1') {
-                    return;
-                }
-
-                link.dataset.ajaxBound = '1';
-
-                link.addEventListener('click', function (e) {
-                    if (!listSearchForm) {
-                        return;
-                    }
-
-                    e.preventDefault();
-                    submitFilters(true, this.href);
-                });
-            });
         }
 
         function attachDeleteHandlers() {
@@ -534,7 +521,7 @@
                                     }
 
                                     if (typeof window.showNotification === 'function') {
-                                        window.showNotification('success', 'Sukses', data.message || 'Data pengeluaran berhasil dihapus.');
+                                        window.showNotification('success', 'Sukses', data.message || 'Data pengeluaran berhasil dihapus dan modal usaha dikembalikan.');
                                     }
 
                                     refreshPengeluaranStats();
@@ -559,7 +546,7 @@
                         window.showConfirm({
                             type: 'delete',
                             title: 'Konfirmasi Hapus Pengeluaran',
-                            message: 'Data pengeluaran ini akan dihapus dan tidak dapat dikembalikan. Lanjutkan?',
+                            message: 'Data pengeluaran ini akan dihapus dan modal usaha akan dikembalikan. Lanjutkan?',
                             confirmLabel: 'Hapus',
                             onConfirm: performDelete,
                         });
@@ -574,18 +561,37 @@
 
         if (form && methodInput && submitBtn) {
             form.addEventListener('submit', function (e) {
-                if (methodInput.value !== 'PUT') {
-                    return;
-                }
-
                 e.preventDefault();
 
-                const performUpdate = function () {
-                    const formData = new FormData(form);
-                    const csrfTokenEl = document.querySelector('meta[name="csrf-token"]');
-                    const csrfToken = csrfTokenEl ? csrfTokenEl.getAttribute('content') : '';
+                const isUpdate = methodInput.value === 'PUT';
+                const formData = new FormData(form);
+                const kategori = formData.get('id_kategori');
+                const nama = formData.get('nama_pengeluaran');
+                const jumlah = formData.get('jumlah');
+                const tanggal = formData.get('tanggal');
 
-                    submitBtn.disabled = true;
+                const confirmMessage = isUpdate 
+                    ? `Apakah Anda yakin ingin memperbarui data pengeluaran "${nama}" sebesar Rp ${Number(jumlah).toLocaleString('id-ID')}?`
+                    : `Apakah Anda yakin ingin menambahkan pengeluaran "${nama}" sebesar Rp ${Number(jumlah).toLocaleString('id-ID')}?`;
+
+                window.showConfirm({
+                    type: isUpdate ? 'update' : 'create',
+                    title: isUpdate ? 'Konfirmasi Perbarui Pengeluaran' : 'Konfirmasi Tambah Pengeluaran',
+                    message: confirmMessage,
+                    confirmLabel: isUpdate ? 'Perbarui' : 'Tambah',
+                    onConfirm: function () {
+                        performSubmit();
+                    }
+                });
+            });
+        }
+
+        function performSubmit() {
+            const formData = new FormData(form);
+            const csrfTokenEl = document.querySelector('meta[name="csrf-token"]');
+            const csrfToken = csrfTokenEl ? csrfTokenEl.getAttribute('content') : '';
+
+            submitBtn.disabled = true;
 
                     fetch(form.action, {
                         method: 'POST',
@@ -605,56 +611,61 @@
                             }
                             return { ok: response.ok, status: response.status, data };
                         })
-                        .then(({ ok, status, data }) => {
-                            submitBtn.disabled = false;
+                            .then(({ ok, status, data }) => {
+                                submitBtn.disabled = false;
 
-                            if (ok && data && data.success && data.data) {
-                                const updated = data.data;
+                                if (ok && data && data.success) {
+                                    const modal = bootstrap.Modal.getInstance(document.getElementById('pengeluaranModal'));
+                                    if (modal) {
+                                        modal.hide();
+                                    }
 
-                                const editId = updated.id_pengeluaran;
-                                const editBtn = document.querySelector('.btn-edit[data-id="' + editId + '"]');
-                                if (editBtn) {
-                                    const row = editBtn.closest('tr');
-                                    if (row) {
-                                        const cells = row.querySelectorAll('td');
-                                        if (cells.length >= 6) {
-                                            // 0: No, 1: Tanggal, 2: Nama, 3: Kategori, 4: Jumlah, 5: Input Oleh, 6: Aksi
-                                            cells[1].textContent = updated.tanggal_display || '-';
-                                            cells[2].textContent = updated.nama_pengeluaran || '-';
+                                    // Show success notification
+                                    const message = isUpdate 
+                                        ? 'Data pengeluaran berhasil diperbarui.'
+                                        : 'Data pengeluaran berhasil ditambahkan.';
+                                    window.showNotification('success', 'Sukses', message);
 
-                                            const kategoriBadge = cells[3].querySelector('span');
-                                            if (kategoriBadge) {
-                                                kategoriBadge.textContent = updated.kategori_nama || '-';
-                                            }
+                                    refreshPengeluaranStats();
+                                    submitFilters(false, null);
 
-                                            cells[4].textContent = updated.jumlah_display || 'Rp 0';
+                                    if (isUpdate && data.data) {
+                                        const updated = data.data;
+                                        const editId = updated.id_pengeluaran;
+                                        const editBtn = document.querySelector('.btn-edit[data-id="' + editId + '"]');
+                                        if (editBtn) {
+                                            const row = editBtn.closest('tr');
+                                            if (row) {
+                                                const cells = row.querySelectorAll('td');
+                                                if (cells.length >= 6) {
+                                                    // 0: No, 1: Tanggal, 2: Nama, 3: Kategori, 4: Jumlah, 5: Input Oleh, 6: Aksi
+                                                    cells[1].textContent = updated.tanggal_display || '-';
+                                                    cells[2].textContent = updated.nama_pengeluaran || '-';
 
-                                            if (updated.input_by) {
-                                                cells[5].innerHTML = '<small class="text-muted">' + updated.input_by + '</small>';
-                                            } else {
-                                                cells[5].innerHTML = '<small class="text-muted">-</small>';
+                                                    const kategoriBadge = cells[3].querySelector('span');
+                                                    if (kategoriBadge) {
+                                                        kategoriBadge.textContent = updated.kategori_nama || '-';
+                                                    }
+
+                                                    cells[4].textContent = updated.jumlah_display || 'Rp 0';
+
+                                                    if (updated.input_by) {
+                                                        cells[5].innerHTML = '<small class="text-muted">' + updated.input_by + '</small>';
+                                                    } else {
+                                                        cells[5].innerHTML = '<small class="text-muted">-</small>';
+                                                    }
+                                                }
+
+                                                // Update data-* attributes untuk tombol edit
+                                                editBtn.dataset.kategori = updated.kategori_id || '';
+                                                editBtn.dataset.nama = updated.nama_pengeluaran || '';
+                                                editBtn.dataset.jumlah = updated.jumlah;
+                                                editBtn.dataset.keterangan = updated.keterangan || '';
+                                                editBtn.dataset.tanggal = updated.tanggal_raw || '';
+                                                editBtn.dataset.fotoUrl = updated.foto_bukti_url || '';
                                             }
                                         }
-
-                                        // Update data-* attributes untuk tombol edit
-                                        editBtn.dataset.kategori = updated.kategori_id || '';
-                                        editBtn.dataset.nama = updated.nama_pengeluaran || '';
-                                        editBtn.dataset.jumlah = updated.jumlah;
-                                        editBtn.dataset.keterangan = updated.keterangan || '';
-                                        editBtn.dataset.tanggal = updated.tanggal_raw || '';
-                                        editBtn.dataset.fotoUrl = updated.foto_bukti_url || '';
                                     }
-                                }
-
-                                const modalEl = document.getElementById('pengeluaranModal');
-                                if (modalEl) {
-                                    const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-                                    modalInstance.hide();
-                                }
-
-                                if (typeof window.showNotification === 'function') {
-                                    window.showNotification('success', 'Sukses', data.message || 'Data pengeluaran berhasil diperbarui.');
-                                }
                             } else {
                                 let message = (data && data.message) ? data.message : 'Terjadi kesalahan saat menyimpan data.';
 
@@ -676,37 +687,7 @@
                                 window.showNotification('error', 'Error', 'Terjadi kesalahan saat menyimpan data.');
                             }
                         });
-                };
-
-                const kategoriOption = kategoriSelect ? kategoriSelect.options[kategoriSelect.selectedIndex] : null;
-                const kategoriText = kategoriOption ? kategoriOption.text.trim() : '-';
-                const namaText = namaInput ? (namaInput.value || '').trim() : '-';
-                const jumlahValue = jumlahInput ? (jumlahInput.value || '0') : '0';
-                const jumlahFormatted = new Intl.NumberFormat('id-ID').format(Number(jumlahValue));
-
-                const messageLines = [
-                    'Simpan perubahan pengeluaran berikut?',
-                    '',
-                    'Kategori : ' + kategoriText,
-                    'Nama     : ' + namaText,
-                    'Jumlah   : Rp ' + jumlahFormatted,
-                ];
-
-                if (typeof window.showConfirm === 'function') {
-                    window.showConfirm({
-                        type: 'update',
-                        title: 'Konfirmasi Edit Pengeluaran',
-                        message: messageLines.join('\n'),
-                        confirmLabel: 'Simpan',
-                        onConfirm: performUpdate,
-                    });
-                } else {
-                    if (confirm('Simpan perubahan pengeluaran ini?')) {
-                        performUpdate();
-                    }
                 }
-            });
-        }
 
         document.querySelectorAll('.btn-edit').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -746,8 +727,6 @@
             resetButton.addEventListener('click', function () {
                 const searchInputEl = document.getElementById('searchInput');
                 const categoryFilterEl = document.getElementById('categoryFilter');
-                const startDateEl = document.getElementById('filterStartDate');
-                const endDateEl = document.getElementById('filterEndDate');
 
                 if (searchInputEl) {
                     searchInputEl.value = '';
@@ -755,17 +734,18 @@
                 if (categoryFilterEl) {
                     categoryFilterEl.value = '';
                 }
-                if (startDateEl) {
-                    startDateEl.value = '';
+                if (filterStartDateInput) {
+                    filterStartDateInput.value = '';
                 }
-                if (endDateEl) {
-                    endDateEl.value = '';
+                if (filterEndDateInput) {
+                    filterEndDateInput.value = '';
                 }
                 if (periodInput) {
                     periodInput.value = '';
                 }
                 updatePeriodButtonsUI();
                 updateFilterLabel();
+                submitFilters(false, null);
             });
         }
 
@@ -795,6 +775,14 @@
                 updateFilterLabel();
             });
         }
+
+        const categoryFilter = document.getElementById('categoryFilter');
+            
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', function () {
+                    submitFilters(false, null);
+                });
+            }
 
         const periodButtons = document.querySelectorAll('.filter-period-btn');
         if (periodButtons.length && periodInput) {
@@ -875,6 +863,57 @@
                     // silent fail, tidak perlu notifikasi untuk refresh kartu statistik
                 });
         }
+
+        function attachPaginationHandlers() {
+            const paginationContainer = document.getElementById('paginationContainer');
+            if (!paginationContainer) {
+                return;
+            }
+
+            const paginationLinks = paginationContainer.querySelectorAll('a');
+            paginationLinks.forEach(function (link) {
+                if (link.dataset.ajaxBound === '1') {
+                    return;
+                }
+
+                link.dataset.ajaxBound = '1';
+
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const url = this.getAttribute('href');
+                    if (url) {
+                        submitFilters(true, url);
+                    }
+                });
+            });
+        }
+
+        function updateClearButtonVisibility() {
+                if (searchInput && clearSearchButton) {
+                    if (searchInput.value.trim() !== '') {
+                        clearSearchButton.style.display = 'block';
+                    } else {
+                        clearSearchButton.style.display = 'none';
+                    }
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', updateClearButtonVisibility);
+                
+                // Set initial visibility
+                updateClearButtonVisibility();
+            }
+
+            if (clearSearchButton) {
+                clearSearchButton.addEventListener('click', function () {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        updateClearButtonVisibility();
+                        submitFilters(false, null);
+                    }
+                });
+            }
 
         attachDeleteHandlers();
         attachPaginationHandlers();

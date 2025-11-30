@@ -22,20 +22,18 @@ class PenggunaanBahan extends Model
 
     protected $fillable = [
         'id_penggunaan',
-        'id_transaksi_pemakaian',
         'id_bahan',
         'tanggal',
-        'jumlah_digunakan',
+        'jumlah',
         'keterangan',
-        'tanggal_terjadi',
         'id_manajer_input',
         'id_manajer_update',
+        'group_id',
     ];
 
     protected $casts = [
-        'jumlah_digunakan' => 'decimal:2',
+        'jumlah' => 'decimal:2',
         'tanggal' => 'datetime',
-        'tanggal_terjadi' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

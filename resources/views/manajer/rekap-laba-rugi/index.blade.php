@@ -8,28 +8,12 @@
 
 @section('content')
     <div class="container-fluid">
-        <div class="row mb-3">
-            <div class="col-12 d-flex justify-content-between align-items-center">
-                <div>
-                    <h4 class="mb-0">
-                        <i class="fas fa-balance-scale me-2"></i>Rekap Laba Rugi
-                    </h4>
-                    <small class="text-muted">Daftar hasil rekap laba rugi bulanan yang sudah disimpan.</small>
-                </div>
-                @unless($isOwner)
-                    <a href="{{ route('manajer.rekap-laba-rugi.manual') }}" class="btn btn-sm btn-primary">
-                        <i class="fas fa-magic me-1"></i> Buat Rekap Baru
-                    </a>
-                @endunless
-            </div>
-        </div>
-
         <div class="row mb-3 summary-cards">
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="card-title mb-0">Total Pendapatan Rekap</h6>
+                            <h6 class="card-title mb-0">Total Pendapatan</h6>
                             <i class="fas fa-money-bill-wave text-success"></i>
                         </div>
                         <h3 class="fw-bold mb-0">
@@ -40,11 +24,11 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.1s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="card-title mb-0">Total Pengeluaran Rekap</h6>
+                            <h6 class="card-title mb-0">Total Pengeluaran</h6>
                             <i class="fas fa-receipt text-danger"></i>
                         </div>
                         <h3 class="fw-bold mb-0 text-danger">
@@ -56,7 +40,7 @@
             </div>
 
             @php($isPositiveTotal = ($sumLabaRugi ?? 0) >= 0)
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.2s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -71,7 +55,7 @@
                 </div>
             </div>
 
-            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-12 mb-3 animate__animated animate__fadeInRight" style="animation-delay: 0.3s;">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -87,7 +71,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
             <div class="card-header bg-white py-3">
                 <div class="row align-items-center g-3">
                     <div class="col-12">

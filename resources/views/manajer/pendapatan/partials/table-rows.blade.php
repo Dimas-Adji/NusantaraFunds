@@ -4,14 +4,19 @@
 @forelse ($pendapatanList as $pendapatan)
     <tr>
         <td>{{ $loop->iteration + ($pendapatanList->currentPage() - 1) * $pendapatanList->perPage() }}</td>
-        <td>{{ optional($pendapatan->tanggal_pendapatan)->locale('id')->translatedFormat('l, d M Y H:i') ?? '-' }}</td>
+        <td>{{ $pendapatan->tanggal_pendapatan ? \Carbon\Carbon::parse($pendapatan->tanggal_pendapatan)->locale('id')->translatedFormat('l, d M Y H:i') : '-' }}</td>
         <td>
             <span class="badge bg-light text-dark">{{ $pendapatan->sumber_pendapatan ?? '-' }}</span>
         </td>
         <td>
             <span class="badge bg-light text-dark">{{ optional($pendapatan->kategori)->nama_kategori ?? '-' }}</span>
         </td>
-        <td class="fw-bold text-success">Rp {{ number_format($pendapatan->jumlah_pendapatan, 0, ',', '.') }}</td>
+        <td class="fw-bold text-success">
+            <div class="d-flex justify-content-between align-items-center">
+                <span>Rp</span>
+                <span class="text-end">{{ number_format($pendapatan->jumlah_pendapatan, 0, ',', '.') }}</span>
+            </div>
+        </td>
         <td>
             @if ($pendapatan->manajerInput)
                 <small class="text-muted">{{ $pendapatan->manajerInput->full_name }}</small>

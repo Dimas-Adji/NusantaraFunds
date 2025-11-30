@@ -53,13 +53,19 @@ class LoginRequest extends FormRequest
 
             throw ValidationException::withMessages([
                 'username' => trans('auth.failed'),
-            ]);
+            ])->errorBag('login');
         }
 
-        if ($user->status_verifikasi !== User::STATUS_APPROVED) {
+        if ($user->is_deleted) {
             throw ValidationException::withMessages([
-                'username' => __('Akun Anda belum disetujui admin. Silakan tunggu verifikasi.'),
-            ]);
+                'username' => __('Akun Anda tidak aktif. Silakan hubungi admin.'),
+            ])->errorBag('login');
+        }
+
+        if ($user->status_verifikasi === User::STATUS_REJECTED) {
+            throw ValidationException::withMessages([
+                'username' => __('Akun Anda telah ditolak admin. Silakan hubungi admin jika menurut Anda ini keliru.'),
+            ])->errorBag('login');
         }
 
         Auth::login($user, $this->boolean('remember'));
@@ -85,11 +91,11 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
+            'username' => trans('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
-        ]);
+        ])->errorBag('login');
     }
 
     /**

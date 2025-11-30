@@ -12,10 +12,12 @@
                     <i class="fas fa-id-card me-2"></i>Detail Karyawan
                 </h4>
                 <div class="d-flex gap-2">
+                    @if(auth()->user()->role !== 'owner')
                     <a href="{{ route('manajer.karyawan.edit', $karyawan->id_karyawan) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-1"></i> Edit
                     </a>
-                    <a href="{{ route('manajer.karyawan') }}" class="btn btn-outline-secondary">
+                    @endif
+                    <a href="{{ auth()->user()->role === 'owner' ? route('owner.karyawan') : route('manajer.karyawan') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i> Kembali ke Daftar
                     </a>
                 </div>

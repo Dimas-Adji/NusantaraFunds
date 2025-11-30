@@ -32,6 +32,11 @@
         padding: 12px 14px;
     }
 
+    .metric-card .card-body h3 {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
     .quick-actions-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

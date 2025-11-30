@@ -44,12 +44,14 @@
                     </div>
                 @endif
                 <div class="mt-2 d-flex gap-2 justify-content-end">
-                    <a href="{{ route('manajer.absensi') }}" class="btn btn-outline-secondary btn-sm">
+                    <a href="{{ auth()->user()->role === 'owner' ? route('owner.absensi') : route('manajer.absensi') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="fas fa-arrow-left me-1"></i> Kembali ke Riwayat
                     </a>
+                    @if(auth()->user()->role !== 'owner')
                     <a href="{{ route('manajer.absensi.edit', ['tanggal' => $tanggalObj->toDateString()]) }}" class="btn btn-primary btn-sm">
                         <i class="fas fa-edit me-1"></i> Edit Absensi
                     </a>
+                    @endif
                 </div>
             </div>
         </div>

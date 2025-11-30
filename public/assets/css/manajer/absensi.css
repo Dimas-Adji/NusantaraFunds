@@ -1,0 +1,53 @@
+/* absensi.css */
+
+.absensi-page .card {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.absensi-page .card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.absensi-page .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 50px;
+}
+
+.absensi-page .table th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.absensi-page .table td {
+    vertical-align: middle;
+}
+
+.absensi-page .table tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+
+/* absensi_detail.css */
+
+.absensi-detail-page .status-select {
+    min-width: 120px;
+}
+
+.absensi-detail-page .jam-masuk {
+    max-width: 100px;
+}
+
+.absensi-detail-page .table th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.absensi-detail-page .table td {
+    vertical-align: middle;
+}
+
+.absensi-detail-page .table tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}

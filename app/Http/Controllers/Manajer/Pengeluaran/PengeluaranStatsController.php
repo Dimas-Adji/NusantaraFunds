@@ -36,8 +36,8 @@ class PengeluaranStatsController extends Controller
                 'rata_transaksi' => (float) $statsHarian->rata_transaksi,
                 'category_count' => (int) $categoryCount,
                 'current_date' => Carbon::now()->format('d M Y'),
-                'total_harian_display' => 'Rp ' . number_format($statsHarian->total_harian, 0, ',', '.'),
-                'rata_transaksi_display' => 'Rp ' . number_format($statsHarian->rata_transaksi, 0, ',', '.'),
+                'total_harian_display' => number_format($statsHarian->total_harian, 0, ',', '.'),
+                'rata_transaksi_display' => number_format($statsHarian->rata_transaksi, 0, ',', '.'),
             ],
         ]);
     }

@@ -27,36 +27,8 @@ class PengeluaranStoreController extends Controller
 
         $user = $request->user();
 
-        $pengeluaranId = (string) Str::uuid();
-        $jumlah = (float) $data['jumlah'];
-
-        if ($jumlah > 0) {
-            $ok = ModalService::tambahKeluar(
-                'pengeluaran',
-                $jumlah,
-                $data['nama_pengeluaran'],
-                ['id_pengeluaran' => $pengeluaranId],
-                $user?->id_user,
-            );
-
-            if (! $ok) {
-                $errorMessage = 'Modal tidak cukup untuk melakukan pengeluaran ini.';
-
-                if ($request->expectsJson()) {
-                    return response()->json([
-                        'success' => false,
-                        'message' => $errorMessage,
-                    ], 422);
-                }
-
-                return back()
-                    ->withInput()
-                    ->with('error', $errorMessage);
-            }
-        }
-
         $pengeluaran = new Pengeluaran();
-        $pengeluaran->id_pengeluaran = $pengeluaranId;
+        $pengeluaran->id_pengeluaran = (string) Str::uuid();
         $pengeluaran->id_kategori = $data['id_kategori'];
         $pengeluaran->nama_pengeluaran = $data['nama_pengeluaran'];
         $pengeluaran->jumlah = $data['jumlah'];
@@ -73,6 +45,36 @@ class PengeluaranStoreController extends Controller
         }
 
         $pengeluaran->save();
+
+        // Tambahkan modal transaksi setelah pengeluaran tersimpan
+        $jumlah = (float) $data['jumlah'];
+        if ($jumlah > 0) {
+            $ok = ModalService::tambahKeluar(
+                'pengeluaran',
+                $jumlah,
+                $data['nama_pengeluaran'],
+                ['id_pengeluaran' => $pengeluaran->id_pengeluaran],
+                $user?->id_user,
+            );
+
+            if (! $ok) {
+                // Hapus pengeluaran yang sudah dibuat jika modal tidak cukup
+                $pengeluaran->delete();
+                
+                $errorMessage = 'Modal tidak cukup untuk melakukan pengeluaran ini.';
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => $errorMessage,
+                    ], 422);
+                }
+
+                return back()
+                    ->withInput()
+                    ->with('error', $errorMessage);
+            }
+        }
 
         $message = 'Data pengeluaran berhasil ditambahkan.';
 

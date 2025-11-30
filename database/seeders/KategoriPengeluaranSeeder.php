@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\KategoriPengeluaran;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class KategoriPengeluaranSeeder extends Seeder
@@ -11,21 +11,32 @@ class KategoriPengeluaranSeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            'Pembelian Bahan Baku',
-            'Operasional Harian',
             'Gaji Karyawan',
-            'Listrik dan Air',
-            'Perawatan Peralatan',
-            'Marketing dan Promosi',
+            'Sewa Tempat',
+            'Listrik & Air',
+            'Internet & Telepon',
+            'Bahan Baku',
+            'Marketing & Promosi',
             'Transportasi',
-            'Lain-lain',
+            'Pajak',
+            'Asuransi',
+            'Perawatan',
+            'Perlengkapan Kantor',
+            'Biaya Bank',
+            'Training & Development',
+            'Riset & Pengembangan',
+            'Lainnya'
         ];
 
-        foreach ($categories as $name) {
-            KategoriPengeluaran::firstOrCreate(
-                ['nama_kategori' => $name],
-                ['id_kategori' => (string) Str::uuid()]
-            );
+        foreach ($categories as $category) {
+            DB::table('kategori_pengeluaran')->insert([
+                'id_kategori' => Str::uuid(),
+                'nama_kategori' => $category,
+                'id_manajer_input' => null,
+                'id_manajer_update' => null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
         }
     }
 }

@@ -16,12 +16,16 @@ class KaryawanStoreController extends Controller
     {
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
-            'no_hp' => ['nullable', 'string', 'max:15'],
-            'email' => ['nullable', 'email', 'max:100'],
+            'no_hp' => ['required', 'string', 'max:15'],
+            'email' => ['required', 'email', 'max:100'],
             'alamat' => ['nullable', 'string'],
             'id_jabatan' => ['required', 'string', 'exists:jabatan,id_jabatan'],
             'status_aktif' => ['nullable'],
             'foto_profil' => ['nullable', 'image', 'max:5120'],
+        ], [
+            'no_hp.required' => 'Nomor HP wajib diisi',
+            'email.required' => 'Email wajib diisi',
+            'email.email' => 'Format email tidak valid',
         ]);
 
         $user = $request->user();
@@ -29,8 +33,8 @@ class KaryawanStoreController extends Controller
         $karyawan = new Karyawan();
         $karyawan->id_karyawan = 'KRY' . Carbon::now()->format('YmdHis') . random_int(100, 999);
         $karyawan->nama = $data['nama'];
-        $karyawan->no_hp = $data['no_hp'] ?? null;
-        $karyawan->email = $data['email'] ?? null;
+        $karyawan->no_hp = $data['no_hp'];
+        $karyawan->email = $data['email'];
         $karyawan->alamat = $data['alamat'] ?? null;
         $karyawan->id_jabatan = $data['id_jabatan'];
         $karyawan->status_aktif = $request->boolean('status_aktif');

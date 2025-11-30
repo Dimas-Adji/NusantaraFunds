@@ -12,12 +12,14 @@
                     <i class="fas fa-file-invoice-dollar me-2"></i>Detail Pendapatan
                 </h4>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('manajer.pendapatan') }}" class="btn btn-outline-secondary">
+                    <a href="{{ auth()->user()->role === 'owner' ? route('owner.pendapatan') : route('manajer.pendapatan') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i> Kembali ke Daftar
                     </a>
+                    @if(auth()->user()->role !== 'owner')
                     <a href="{{ route('manajer.pendapatan.edit', $pendapatan) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-1"></i> Edit
                     </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -30,7 +32,7 @@
                         <div class="row mb-2">
                             <div class="col-sm-4 text-muted">Tanggal</div>
                             <div class="col-sm-8">
-                                {{ optional($pendapatan->tanggal_pendapatan)->locale('id')->translatedFormat('l, d M Y H:i') ?? '-' }}
+                                {{ $pendapatan->tanggal_pendapatan ? \Carbon\Carbon::parse($pendapatan->tanggal_pendapatan)->locale('id')->translatedFormat('l, d M Y H:i') : '-' }}
                             </div>
                         </div>
                         <div class="row mb-2">
@@ -44,7 +46,10 @@
                         <div class="row mb-2">
                             <div class="col-sm-4 text-muted">Jumlah</div>
                             <div class="col-sm-8 fw-bold text-success">
-                                Rp {{ number_format($pendapatan->jumlah_pendapatan, 0, ',', '.') }}
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>Rp</span>
+                                    <span class="text-end">{{ number_format($pendapatan->jumlah_pendapatan, 0, ',', '.') }}</span>
+                                </div>
                             </div>
                         </div>
                         <div class="row mb-2">
@@ -83,7 +88,12 @@
                                             <td>{{ optional($trx->tanggal)->format('d/m/Y H:i') }}</td>
                                             <td>{{ optional($trx->pelanggan)->nama_pelanggan ?? '-' }}</td>
                                             <td>{{ optional($trx->kasir)->full_name ?? '-' }}</td>
-                                            <td>Rp {{ number_format($trx->total_bayar, 0, ',', '.') }}</td>
+                                            <td>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span>Rp</span>
+                                                    <span class="text-end">{{ number_format($trx->total_bayar, 0, ',', '.') }}</span>
+                                                </div>
+                                            </td>
                                             <td class="text-uppercase">{{ $trx->metode_pembayaran }}</td>
                                         </tr>
                                     @endforeach

@@ -18,7 +18,10 @@
                             <i class="fas fa-money-bill-wave text-success"></i>
                         </div>
                         <h3 class="fw-bold mb-0">
-                            <span id="totalPendapatanHarianValue">Rp {{ number_format($statsHarian->total_harian, 0, ',', '.') }}</span>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Rp</span>
+                                <span class="text-end" id="totalPendapatanHarianValue">{{ number_format($statsHarian->total_harian, 0, ',', '.') }}</span>
+                            </div>
                         </h3>
                         <small class="text-muted" id="pendapatanCurrentDateText">{{ $currentDate }}</small>
                     </div>
@@ -46,7 +49,10 @@
                             <i class="fas fa-calculator text-warning"></i>
                         </div>
                         <h3 class="fw-bold mb-0">
-                            <span id="rataPendapatanTransaksiValue">Rp {{ number_format($statsHarian->rata_transaksi, 0, ',', '.') }}</span>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Rp</span>
+                                <span class="text-end" id="rataPendapatanTransaksiValue">{{ number_format($statsHarian->rata_transaksi, 0, ',', '.') }}</span>
+                            </div>
                         </h3>
                         <small class="text-muted">Per transaksi</small>
                     </div>
@@ -57,13 +63,13 @@
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="card-title mb-0">Sumber</h6>
+                            <h6 class="card-title mb-0">Kategori</h6>
                             <i class="fas fa-tags text-info"></i>
                         </div>
-                        <h3 class="fw-bold mb-0" id="sumberPendapatanCountValue">{{ $incomeSourcesCount }}</h3>
+                        <h3 class="fw-bold mb-0" id="kategoriPendapatanCountValue">{{ $incomeCategoriesCount }}</h3>
                         @unless($isOwner)
                             <div class="d-flex justify-content-between align-items-center">
-                                <small class="text-muted">Jenis sumber</small>
+                                <small class="text-muted">Jenis kategori</small>
                                 <a href="{{ route('manajer.pendapatan.kategori') }}" class="btn btn-sm btn-outline-primary" title="Kelola Kategori Pendapatan">
                                     <i class="fas fa-cog"></i>
                                 </a>
@@ -96,6 +102,11 @@
                                            style="padding: 10px;"
                                            placeholder="Cari pendapatan..."
                                            value="{{ $searchQuery }}">
+                                    <button class="position-absolute end-0 top-50 translate-middle-y"
+                                            style="margin-right: 45px; width: 35px; height: 35px; z-index: 10; padding: 2px; display: none; background: none; border: none; color: #6c757d; font-size: 16px;"
+                                            type="button" id="pendapatanClearSearchButton" title="Hapus pencarian">
+                                        ×
+                                    </button>
                                     <button class="btn btn-primary rounded-circle position-absolute end-0 top-50 translate-middle-y"
                                             style="margin-right: 5px; width: 35px; height: 35px; z-index: 10; padding: 2px;"
                                             type="submit" id="pendapatanSearchButton">
@@ -176,10 +187,8 @@
                     </table>
                 </div>
             </div>
-            <div class="card-footer bg-white border-0">
-                <div class="d-flex justify-content-end" id="pendapatanPaginationContainer">
-                    {{ $pendapatanList->links() }}
-                </div>
+            <div class="card-footer bg-white border-0 py-3" id="pendapatanPaginationContainer">
+                {{ $pendapatanList->links('pagination::custom') }}
             </div>
         </div>
     </div>
@@ -195,6 +204,8 @@
             const pendapatanTableBody = document.getElementById('pendapatanTableBody');
             const paginationContainer = document.getElementById('pendapatanPaginationContainer');
             const filterDropdownBtn = document.getElementById('pendapatanFilterDropdown');
+            const searchInput = document.getElementById('pendapatanSearchInput');
+            const clearSearchButton = document.getElementById('pendapatanClearSearchButton');
 
             function updatePeriodButtonsUI() {
                 if (!periodInput) {
@@ -454,6 +465,7 @@
                     }
                     updatePeriodButtonsUI();
                     updateFilterLabel();
+                    submitFilters(false, null);
                 });
             }
 
@@ -481,6 +493,14 @@
                         updatePeriodButtonsUI();
                     }
                     updateFilterLabel();
+                });
+            }
+
+            const categoryFilter = document.getElementById('pendapatanCategoryFilter');
+            
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', function () {
+                    submitFilters(false, null);
                 });
             }
 
@@ -540,7 +560,7 @@
                         const totalHarianEl = document.getElementById('totalPendapatanHarianValue');
                         const totalTransaksiEl = document.getElementById('totalPendapatanTransaksiValue');
                         const rataTransaksiEl = document.getElementById('rataPendapatanTransaksiValue');
-                        const sumberCountEl = document.getElementById('sumberPendapatanCountValue');
+                        const kategoriCountEl = document.getElementById('kategoriPendapatanCountValue');
                         const currentDateEl = document.getElementById('pendapatanCurrentDateText');
 
                         if (totalHarianEl && typeof stats.total_harian_display === 'string') {
@@ -552,8 +572,8 @@
                         if (rataTransaksiEl && typeof stats.rata_transaksi_display === 'string') {
                             rataTransaksiEl.textContent = stats.rata_transaksi_display;
                         }
-                        if (sumberCountEl && typeof stats.sources_count !== 'undefined') {
-                            sumberCountEl.textContent = stats.sources_count;
+                        if (kategoriCountEl && typeof stats.categories_count !== 'undefined') {
+                            kategoriCountEl.textContent = stats.categories_count;
                         }
                         if (currentDateEl && typeof stats.current_date === 'string') {
                             currentDateEl.textContent = stats.current_date;
@@ -562,6 +582,33 @@
                     .catch(() => {
                         // silent fail
                     });
+            }
+
+            function updateClearButtonVisibility() {
+                if (searchInput && clearSearchButton) {
+                    if (searchInput.value.trim() !== '') {
+                        clearSearchButton.style.display = 'block';
+                    } else {
+                        clearSearchButton.style.display = 'none';
+                    }
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', updateClearButtonVisibility);
+                
+                // Set initial visibility
+                updateClearButtonVisibility();
+            }
+
+            if (clearSearchButton) {
+                clearSearchButton.addEventListener('click', function () {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        updateClearButtonVisibility();
+                        submitFilters(false, null);
+                    }
+                });
             }
 
             attachPaginationHandlers();
