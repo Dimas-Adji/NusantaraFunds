@@ -1,171 +1,171 @@
 # 📝 Changelog
 
-All notable changes to NusantaraFunds will be documented in this file.
+Semua perubahan penting pada NusantaraFunds akan didokumentasikan dalam file ini.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Format ini didasarkan pada [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+dan proyek ini mengikuti [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
 ## [1.0.0] - 2024-11-30
 
-### ✨ Added
-- **🏢 Complete User Management System**
-  - Multi-role authentication (Admin, Manager, Cashier, Owner)
-  - Google OAuth integration
-  - User approval workflow
-  - Secure middleware protection
+### ✨ Ditambahkan
+- **🏢 Sistem Manajemen Pengguna Lengkap**
+  - Autentikasi multi-peran (Admin, Manajer, Kasir, Pemilik)
+  - Integrasi Google OAuth
+  - Workflow persetujuan pengguna
+  - Middleware proteksi yang aman
 
-- **📦 Advanced Inventory Management**
-  - Real-time stock tracking system
-  - **Hybrid Stock Management** (Real-time + Audit Trail)
-  - Material usage tracking with automatic stock reduction
-  - Daily stock reconciliation with variance analysis
-  - Complete audit trail with `StokLog` model
-  - Supplier management and purchase order processing
-  - AJAX pagination (30 data/page) for better performance
+- **📦 Manajemen Inventaris Tingkat Lanjut**
+  - Sistem pelacakan stok real-time
+  - **Manajemen Stok Hibrid** (Real-time + Audit Trail)
+  - Pelacakan penggunaan material dengan pengurangan stok otomatis
+  - Rekonsiliasi stok harian dengan analisis varians
+  - Audit trail lengkap dengan model `StokLog`
+  - Manajemen supplier dan proses purchase order
+  - Pagination AJAX (30 data/halaman) untuk performa lebih baik
 
-- **💰 Comprehensive Financial System**
-  - Daily income and expense tracking
-  - Profit & loss reporting
-  - Modal investment tracking
-  - Automated profit sharing calculations
-  - Customer debt management
-  - Financial analytics and reporting
+- **💰 Sistem Keuangan Komprehensif**
+  - Pelacakan pendapatan dan pengeluaran harian
+  - Laporan laba rugi
+  - Pelacakan investasi modal
+  - Kalkulasi distribusi bagi hasil otomatis
+  - Manajemen hutang pelanggan
+  - Analitik dan pelaporan keuangan
 
-- **👥 Human Resources Management**
-  - Complete employee database
-  - Daily attendance tracking system
-  - Flexible shift scheduling
-  - Automated payroll processing
-  - Performance analytics and metrics
+- **👥 Manajemen Sumber Daya Manusia**
+  - Database karyawan lengkap
+  - Sistem pelacakan kehadiran harian
+  - Penjadwalan shift yang fleksibel
+  - Proses payroll otomatis
+  - Analitik performa dan metrik produktivitas
 
-- **🍽️ Restaurant Operations**
-  - Complete menu management system
-  - Order processing workflow
-  - Customer relationship management
-  - Table management and optimization
-  - Kitchen operations workflow
+- **🍽️ Operasional Restoran**
+  - Sistem manajemen menu lengkap
+  - Workflow proses pesanan
+  - Manajemen hubungan pelanggan
+  - Optimasi manajemen meja
+  - Workflow operasional dapur
 
-- **🎨 Modern UI/UX**
-  - Responsive Bootstrap 5 design
-  - Real-time stock validation with visual feedback
-  - AJAX-powered interactions
-  - Custom pagination styling
-  - Mobile-friendly interface
-  - Professional dashboard analytics
+- **🎨 UI/UX Modern**
+  - Desain responsif Bootstrap 5
+  - Validasi stok real-time dengan feedback visual
+  - Interaksi bertenaga AJAX
+  - Styling pagination kustom
+  - Antarmuka mobile-friendly
+  - Dashboard analitik profesional
 
-- **🔧 Technical Infrastructure**
-  - Laravel 9.x framework
-  - PHP 8.3+ compatibility
-  - MySQL 8.0+ database optimization
-  - Comprehensive middleware system
-  - Secure validation and sanitization
-  - Complete audit trail implementation
+- **🔧 Infrastruktur Teknis**
+  - Framework Laravel 9.x
+  - Kompatibilitas PHP 8.3+
+  - Optimasi database MySQL 8.0+
+  - Sistem middleware komprehensif
+  - Validasi dan sanitasi yang aman
+  - Implementasi audit trail lengkap
 
-### 🏗️ Database Schema
-- **Core Tables**: users, bahan_baku, penggunaan_bahan, stok_harian, stok_log
-- **Financial Tables**: pendapatan, pengeluaran, modal_usaha, pembagian_laba
-- **HR Tables**: karyawan, absensi, shift_karyawan, gaji_bulanan
-- **Operations Tables**: menu, transaksi, pelanggan, resep_menu
-- **All tables include**: Proper foreign keys, indexes, and constraints
+### 🏗️ Skema Database
+- **Tabel Inti**: users, bahan_baku, penggunaan_bahan, stok_harian, stok_log
+- **Tabel Keuangan**: pendapatan, pengeluaran, modal_usaha, pembagian_laba
+- **Tabel HR**: karyawan, absensi, shift_karyawan, gaji_bulanan
+- **Tabel Operasional**: menu, transaksi, pelanggan, resep_menu
+- **Semua tabel termasuk**: Foreign keys proper, indexes, dan constraints
 
-### 🛡️ Security Features
-- Role-based access control (RBAC)
-- CSRF protection on all forms
-- Input validation and sanitization
-- SQL injection prevention
-- XSS protection
-- Secure authentication system
+### 🛡️ Fitur Keamanan
+- Kontrol akses berbasis peran (RBAC)
+- Proteksi CSRF pada semua form
+- Validasi input dan sanitasi
+- Pencegahan SQL injection
+- Proteksi XSS
+- Sistem autentikasi aman
 
-### 📊 Reporting & Analytics
-- Real-time dashboard metrics
-- Financial performance reports
-- Inventory variance analysis
-- Employee productivity metrics
-- Customer analytics
-- Export capabilities for all reports
+### 📊 Pelaporan & Analitik
+- Metrik dashboard real-time
+- Laporan performa keuangan
+- Analisis varians inventaris
+- Metrik produktivitas karyawan
+- Analitik pelanggan
+- Kemampuan ekspor untuk semua laporan
 
-### 🔄 Workflow Automation
-- Automatic stock deduction on material usage
-- Scheduled financial calculations
-- Automated profit sharing distribution
-- Daily attendance processing
-- Reconciliation workflows
-
----
-
-## [Unreleased] - Development
-
-### 🚀 Planned Features
-- **📱 Mobile Application** (React Native)
-- **🔌 API Integration** (Payment gateways, SMS notifications)
-- **📈 Advanced Analytics** (Business intelligence dashboard)
-- **🌐 Multi-location Support** (Chain restaurant management)
-- **🤖 AI Features** (Demand forecasting, inventory optimization)
-
-### 🔧 Technical Improvements
-- **⚡ Performance Optimization** (Caching, query optimization)
-- **🧪 Test Coverage** (Unit tests, integration tests)
-- **📦 Package Updates** (Latest Laravel and dependency versions)
-- **🔍 Search & Filtering** (Advanced search capabilities)
-- **📊 Data Visualization** (Enhanced charts and graphs)
+### 🔄 Otomasi Workflow
+- Pengurangan stok otomatis saat penggunaan material
+- Kalkulasi keuangan terjadwal
+- Distribusi bagi hasil otomatis
+- Proses kehadiran harian
+- Workflow rekonsiliasi
 
 ---
 
-## 📋 Version History
+## [Unreleased] - Pengembangan
 
-| Version | Date | Changes |
+### 🚀 Fitur yang Direncanakan
+- **📱 Aplikasi Mobile** (React Native)
+- **🔌 Integrasi API** (Payment gateways, notifikasi SMS)
+- **📈 Analitik Tingkat Lanjut** (Dashboard business intelligence)
+- **🌐 Dukungan Multi-lokasi** (Manajemen restoran rantai)
+- **🤖 Fitur AI** (Peramalan permintaan, optimasi inventaris)
+
+### 🔧 Peningkatan Teknis
+- **⚡ Optimasi Performa** (Caching, optimasi query)
+- **🧪 Cakupan Tes** (Unit tests, integration tests)
+- **📦 Update Paket** (Versi Laravel dan dependensi terbaru)
+- **🔍 Pencarian & Filtering** (Kemampuan pencarian lanjutan)
+- **📊 Visualisasi Data** (Grafik dan diagram yang ditingkatkan)
+
+---
+
+## 📋 Riwayat Versi
+
+| Versi | Tanggal | Perubahan |
 |---------|------|---------|
-| 1.0.0 | 2024-11-30 | Initial release with complete restaurant management system |
+| 1.0.0 | 2024-11-30 | Rilis awal dengan sistem manajemen restoran lengkap |
 
 ---
 
-## 🏷️ Release Notes
+## 🏷️ Catatan Rilis
 
-### Version 1.0.0 Highlights
+### Sorotan Versi 1.0.0
 
-#### 🎯 **Hybrid Stock Management**
-- **Real-time Updates**: Stock reduces immediately on material usage
-- **Audit Trail**: Complete logging of all stock changes
-- **Reconciliation**: Daily stock opname with variance analysis
-- **Visual Feedback**: Real-time validation and user-friendly error messages
+#### 🎯 **Manajemen Stok Hibrid**
+- **Update Real-time**: Stok berkurang langsung saat penggunaan material
+- **Audit Trail**: Logging lengkap semua perubahan stok
+- **Rekonsiliasi**: Stock opname harian dengan analisis varians
+- **Feedback Visual**: Validasi real-time dan pesan error yang user-friendly
 
 #### 💼 **Business Intelligence**
-- **Dashboard Analytics**: Real-time business insights
-- **Financial Reports**: Comprehensive P&L and cash flow analysis
-- **Performance Metrics**: Employee and operational efficiency tracking
-- **Customer Insights**: Purchase history and preference analysis
+- **Dashboard Analitik**: Insight bisnis real-time
+- **Laporan Keuangan**: Analisis P&L dan cash flow komprehensif
+- **Metrik Performa**: Tracking efisiensi karyawan dan operasional
+- **Insight Pelanggan**: Analisis riwayat pembelian dan preferensi
 
-#### 🎨 **User Experience**
-- **Modern Interface**: Clean, professional design with Bootstrap 5
-- **Responsive Design**: Works seamlessly on all devices
-- **Real-time Feedback**: Instant validation and visual indicators
-- **Intuitive Navigation**: User-friendly menu structure and workflows
+#### 🎨 **Pengalaman Pengguna**
+- **Antarmuka Modern**: Desain yang clean dan profesional dengan Bootstrap 5
+- **Desain Responsif**: Bekerja sempurna di semua perangkat
+- **Feedback Real-time**: Validasi instan dan indikator visual
+- **Navigasi Intuitif**: Struktur menu dan workflow yang user-friendly
 
-#### 🔒 **Enterprise Security**
-- **Multi-factor Authentication**: Secure login options
-- **Role-based Access**: Granular permission system
-- **Audit Logging**: Complete activity tracking
-- **Data Protection**: Comprehensive security measures
-
----
-
-## 🤝 Contributing to Changelog
-
-When contributing to NusantaraFunds, please:
-
-1. **Add entries** to the "Unreleased" section
-2. **Follow the format** (Added, Changed, Deprecated, Removed, Fixed, Security)
-3. **Include version numbers** for breaking changes
-4. **Update release date** when publishing new versions
-5. **Add detailed descriptions** for significant features
+#### 🔒 **Keamanan Enterprise**
+- **Autentikasi Multi-faktor**: Opsi login aman
+- **Akses Berbasis Peran**: Sistem perizinan granular
+- **Audit Logging**: Tracking aktivitas lengkap
+- **Perlindungan Data**: Langkah-langkah keamanan komprehensif
 
 ---
 
-## 📞 Support
+## 🤝 Berkontribusi ke Changelog
 
-For questions about changelog entries or release notes:
+Saat berkontribusi ke NusantaraFunds, harap:
+
+1. **Tambahkan entri** ke bagian "Unreleased"
+2. **Ikuti format** (Added, Changed, Deprecated, Removed, Fixed, Security)
+3. **Sertakan nomor versi** untuk breaking changes
+4. **Update tanggal rilis** saat menerbitkan versi baru
+5. **Tambahkan deskripsi detail** untuk fitur penting
+
+---
+
+## 📞 Dukungan
+
+Untuk pertanyaan tentang entri changelog atau catatan rilis:
 
 - 📧 **Email**: dimas.adji@example.com
 - 🐛 **Issues**: [GitHub Issues](https://github.com/Dimas-Adji/NusantaraFunds/issues)
@@ -173,4 +173,4 @@ For questions about changelog entries or release notes:
 
 ---
 
-**⭐ Star this project to stay updated with new releases!**
+**⭐ Bintangi proyek ini untuk tetap update dengan rilis baru!**

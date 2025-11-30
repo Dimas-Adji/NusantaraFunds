@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![NusantaraFunds Logo](https://img.shields.io/badge/NusantaraFunds-Management%20System-success?style=for-the-badge&logo=laravel)
+![NusantaraFunds Logo](https://img.shields.io/badge/NusantaraFunds-Sistem%20Manajemen%20Restoran-success?style=for-the-badge&logo=laravel)
 
 **Sistem Manajemen Rumah Makan Tradisional Modern**
 
-A comprehensive restaurant management system specifically designed for traditional Indonesian restaurants like RM Ampera, featuring complete inventory management, financial tracking, and operational control.
+Sistem manajemen restoran komprehensif yang dirancang khusus untuk rumah makan tradisional Indonesia seperti RM Ampera, dengan fitur lengkap untuk manajemen inventaris, pelacakan keuangan, dan kontrol operasional.
 
 [![Laravel](https://img.shields.io/badge/Laravel-9.x-red?style=flat-square&logo=laravel)](https://laravel.com/)
 [![PHP](https://img.shields.io/badge/PHP-8.3+-blue?style=flat-square&logo=php)](https://php.net/)
@@ -18,79 +18,79 @@ A comprehensive restaurant management system specifically designed for tradition
 
 ---
 
-## 📋 Table of Contents
+## 📋 Daftar Isi
 
-- [🎯 About](#-about)
-- [✨ Features](#-features)
-- [🏗️ Architecture](#️-architecture)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📦 Installation](#-installation)
-- [⚙️ Configuration](#️-configuration)
-- [👥 User Roles](#-user-roles)
-- [📊 Modules Overview](#-modules-overview)
-- [🔧 Development](#-development)
+- [🎯 Tentang](#-tentang)
+- [✨ Fitur](#-fitur)
+- [🏗️ Arsitektur](#️-arsitektur)
+- [🛠️ Teknologi](#️-teknologi)
+- [📦 Instalasi](#-instalasi)
+- [⚙️ Konfigurasi](#️-konfigurasi)
+- [👥 Peran Pengguna](#-peran-pengguna)
+- [📊 Overview Modul](#-overview-modul)
+- [🔧 Pengembangan](#-pengembangan)
 - [📱 Screenshots](#-screenshots)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+- [🤝 Kontribusi](#-kontribusi)
+- [📄 Lisensi](#-lisensi)
 
 ---
 
-## 🎯 About
+## 🎯 Tentang
 
-**NusantaraFunds** is a modern, web-based restaurant management system built with Laravel, designed to streamline operations for traditional Indonesian restaurants. The system provides complete control over inventory, finances, human resources, and customer management with an intuitive interface.
+**NusantaraFunds** adalah sistem manajemen restoran modern berbasis web yang dibangun dengan Laravel, dirancang untuk menyederhanakan operasional rumah makan tradisional Indonesia. Sistem ini memberikan kontrol penuh atas inventaris, keuangan, sumber daya manusia, dan manajemen pelanggan dengan antarmuka yang intuitif.
 
-### 🎯 Key Objectives
-- **Digital Transformation**: Modernize traditional restaurant operations
-- **Inventory Control**: Real-time stock management with audit trails
-- **Financial Transparency**: Complete income and expense tracking
-- **Operational Efficiency**: Streamline daily operations
-- **Data-Driven Decisions**: Comprehensive reporting and analytics
-
----
-
-## ✨ Features
-
-### 🏢 **Core Management**
-- **Multi-Role System**: Admin, Manajer, Kasir, Owner access levels
-- **User Authentication**: Secure login with Google OAuth integration
-- **Dashboard Analytics**: Real-time business insights
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
-
-### 📦 **Inventory Management**
-- **Real-Time Stock Tracking**: Live inventory updates
-- **Hybrid Stock System**: Real-time reduction + audit trail
-- **Stock Reconciliation**: Daily stock opname with variance analysis
-- **Material Usage Tracking**: Automatic stock deduction on usage
-- **Supplier Management**: Complete vendor relationship tracking
-- **Purchase Orders**: Streamlined procurement process
-
-### 💰 **Financial Management**
-- **Income Tracking**: Daily revenue monitoring
-- **Expense Management**: Comprehensive cost tracking
-- **Profit & Loss Reports**: Financial performance analysis
-- **Modal Management**: Capital investment tracking
-- **Profit Sharing**: Automated distribution calculations
-- **Debt Management**: Customer credit tracking
-
-### 👥 **Human Resources**
-- **Employee Management**: Complete staff database
-- **Attendance System**: Daily presence tracking
-- **Shift Management**: Flexible scheduling system
-- **Salary Calculations**: Automated payroll processing
-- **Performance Tracking**: Employee productivity metrics
-
-### 🍽️ **Operations**
-- **Menu Management**: Complete product catalog
-- **Order Processing**: Efficient transaction handling
-- **Customer Management**: Client database and history
-- **Table Management**: Seating arrangement optimization
-- **Kitchen Operations**: Order preparation workflow
+### 🎯 Tujuan Utama
+- **Transformasi Digital**: Modernisasi operasional restoran tradisional
+- **Kontrol Inventaris**: Manajemen stok real-time dengan audit trail
+- **Transparansi Keuangan**: Pelacakan pendapatan dan pengeluaran lengkap
+- **Efisiensi Operasional**: Streamline proses harian
+- **Keputusan Berbasis Data**: Analitik dan pelaporan komprehensif
 
 ---
 
-## 🏗️ Architecture
+## ✨ Fitur
 
-### 🎯 **System Design**
+### 🏢 **Manajemen Inti**
+- **Sistem Multi-Peran**: Akses Admin, Manajer, Kasir, Pemilik
+- **Autentikasi Pengguna**: Login aman dengan integrasi Google OAuth
+- **Dashboard Analitik**: Insight bisnis real-time
+- **Desain Responsif**: Bekerja sempurna di desktop, tablet, dan mobile
+
+### 📦 **Manajemen Inventaris**
+- **Pelacakan Stok Real-Time**: Update inventaris langsung
+- **Sistem Stok Hibrid**: Pengurangan real-time + audit trail
+- **Rekonsiliasi Stok**: Stock opname harian dengan analisis varians
+- **Pelacakan Penggunaan Material**: Pengurangan stok otomatis saat pemakaian
+- **Manajemen Supplier**: Hubungan vendor lengkap
+- **Purchase Order**: Proses procurement yang streamlined
+
+### 💰 **Manajemen Keuangan**
+- **Pelacakan Pendapatan**: Monitoring pendapatan harian
+- **Manajemen Pengeluaran**: Pelacakan biaya komprehensif
+- **Laporan Laba Rugi**: Analisis performa keuangan
+- **Manajemen Modal**: Pelacakan investasi modal
+- **Bagi Hasil**: Kalkulasi distribusi otomatis
+- **Manajemen Hutang**: Pelacakan kredit pelanggan
+
+### 👥 **Sumber Daya Manusia**
+- **Manajemen Karyawan**: Database staff lengkap
+- **Sistem Kehadiran**: Pelacakan kehadiran harian
+- **Manajemen Shift**: Sistem penjadwalan fleksibel
+- **Kalkulasi Gaji**: Proses payroll otomatis
+- **Pelacakan Performa**: Metrik produktivitas karyawan
+
+### 🍽️ **Operasional**
+- **Manajemen Menu**: Katalog produk lengkap
+- **Proses Pesanan**: Penanganan transaksi efisien
+- **Manajemen Pelanggan**: Database pelanggan dan riwayat
+- **Manajemen Meja**: Optimasi tata letak tempat duduk
+- **Operasional Dapur**: Workflow persiapan pesanan
+
+---
+
+## 🏗️ Arsitektur
+
+### 🎯 **Desain Sistem**
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Frontend      │    │   Backend       │    │   Database      │
@@ -102,37 +102,37 @@ A comprehensive restaurant management system specifically designed for tradition
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
-### 🔄 **Data Flow**
+### 🔄 **Alur Data**
 ```
-User Input → Validation → Business Logic → Database → Audit Trail → Reports
+Input User → Validasi → Business Logic → Database → Audit Trail → Laporan
 ```
 
-### 🛡️ **Security Features**
-- **Authentication**: Secure login system
-- **Authorization**: Role-based access control
-- **Data Validation**: Comprehensive input sanitization
-- **Audit Trails**: Complete activity logging
-- **CSRF Protection**: Cross-site request forgery prevention
+### 🛡️ **Fitur Keamanan**
+- **Autentikasi**: Sistem login aman
+- **Autorisasi**: Kontrol akses berbasis peran
+- **Validasi Data**: Sanitasi input komprehensif
+- **Audit Trail**: Logging aktivitas lengkap
+- **CSRF Protection**: Pencegahan cross-site request forgery
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Teknologi
 
 ### 🎨 **Frontend**
 - **Framework**: Laravel Blade Templates
-- **Styling**: Bootstrap 5.3 + Custom CSS
+- **Styling**: Bootstrap 5.3 + CSS Kustom
 - **JavaScript**: Vanilla JS + AJAX
 - **Icons**: Font Awesome 6
-- **Charts**: Chart.js (for analytics)
+- **Charts**: Chart.js (untuk analitik)
 
 ### ⚙️ **Backend**
 - **Framework**: Laravel 9.x
-- **Language**: PHP 8.3+
+- **Bahasa**: PHP 8.3+
 - **Database**: MySQL 8.0+
 - **ORM**: Eloquent ORM
-- **Queue**: Redis (for background jobs)
+- **Queue**: Redis (untuk background jobs)
 
-### 🔧 **Development Tools**
+### 🔧 **Alat Pengembangan**
 - **Package Manager**: Composer
 - **Version Control**: Git
 - **API Testing**: Postman
@@ -140,19 +140,19 @@ User Input → Validation → Business Logic → Database → Audit Trail → Re
 
 ---
 
-## 📦 Installation
+## 📦 Instalasi
 
-### 📋 **Prerequisites**
+### 📋 **Prasyarat**
 - PHP 8.3+ 
-- MySQL 8.0+ or MariaDB 10.3+
+- MySQL 8.0+ atau MariaDB 10.3+
 - Composer 2.0+
-- Node.js 16+ (for asset compilation)
+- Node.js 16+ (untuk kompilasi asset)
 - Git
 
 ### 🚀 **Quick Start**
 
 ```bash
-# 1. Clone the repository
+# 1. Clone repository
 git clone https://github.com/Dimas-Adji/NusantaraFunds.git
 cd NusantaraFunds
 
@@ -160,36 +160,36 @@ cd NusantaraFunds
 composer install
 npm install
 
-# 3. Environment setup
+# 3. Setup environment
 cp .env.example .env
 php artisan key:generate
 
-# 4. Database configuration
-# Edit .env file with your database credentials
+# 4. Konfigurasi database
+# Edit file .env dengan kredensial database Anda
 DB_DATABASE=nusantarafunds
 DB_USERNAME=root
 DB_PASSWORD=password
 
-# 5. Run migrations and seeders
+# 5. Jalankan migrations dan seeders
 php artisan migrate
 php artisan db:seed
 
-# 6. Link storage and compile assets
+# 6. Link storage dan compile assets
 php artisan storage:link
 npm run build
 
-# 7. Start the development server
+# 7. Start development server
 php artisan serve
 ```
 
-### 🌐 **Access URLs**
-- **Application**: `http://localhost:8000`
+### 🌐 **URL Akses**
+- **Aplikasi**: `http://localhost:8000`
 - **Admin Panel**: `http://localhost:8000/admin`
-- **API Documentation**: `http://localhost:8000/api/docs`
+- **Dokumentasi API**: `http://localhost:8000/api/docs`
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Konfigurasi
 
 ### 🔧 **Environment Variables**
 ```env
@@ -208,7 +208,7 @@ APP_KEY=base64:...
 APP_DEBUG=true
 APP_URL=http://localhost
 
-# Mail (for notifications)
+# Mail (untuk notifikasi)
 MAIL_MAILER=smtp
 MAIL_HOST=mailpit
 MAIL_PORT=1025
@@ -218,13 +218,13 @@ MAIL_ENCRYPTION=null
 MAIL_FROM_ADDRESS="hello@example.com"
 MAIL_FROM_NAME="${APP_NAME}"
 
-# Google OAuth (optional)
+# Google OAuth (opsional)
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
 ```
 
-### 📊 **Default Credentials**
+### 📊 **Kredensial Default**
 ```bash
 # Admin User
 Email: admin@nusantarafunds.com
@@ -241,80 +241,80 @@ Password: password
 
 ---
 
-## 👥 User Roles
+## 👥 Peran Pengguna
 
 ### 🌟 **Super Admin**
-- Complete system access
-- User management
-- System configuration
-- All module access
+- Akses sistem lengkap
+- Manajemen pengguna
+- Konfigurasi sistem
+- Akses semua modul
 
-### 👔 **Manager**
-- Inventory management
-- Financial reports
-- Employee management
-- Operational oversight
+### 👔 **Manajer**
+- Manajemen inventaris
+- Laporan keuangan
+- Manajemen karyawan
+- Pengawasan operasional
 
-### 💳 **Cashier**
-- Order processing
-- Payment handling
-- Customer management
-- Daily sales reporting
+### 💳 **Kasir**
+- Proses pesanan
+- Penanganan pembayaran
+- Manajemen pelanggan
+- Laporan penjualan harian
 
-### 👤 **Owner**
-- Financial overview
-- Profit analysis
-- Business reports
-- Strategic decisions
+### 👤 **Pemilik**
+- Overview keuangan
+- Analisis laba
+- Laporan bisnis
+- Keputusan strategis
 
 ---
 
-## 📊 Modules Overview
+## 📊 Overview Modul
 
-### 📦 **Inventory System**
+### 📦 **Sistem Inventaris**
 ```
-📦 Bahan Baku Management
-├── Real-time Stock Tracking
-├── Usage Monitoring  
-├── Reconciliation System
-├── Supplier Management
-└── Purchase Order Processing
+📦 Manajemen Bahan Baku
+├── Pelacakan Stok Real-Time
+├── Monitoring Penggunaan  
+├── Sistem Rekonsiliasi
+├── Manajemen Supplier
+└── Proses Purchase Order
 
-🔄 Stock Flow
-Input → Usage → Audit → Reconciliation → Reports
-```
-
-### 💰 **Financial System**
-```
-💰 Financial Management
-├── Income Tracking (Daily Revenue)
-├── Expense Management (Cost Control)
-├── Profit & Loss Analysis
-├── Modal Investment Tracking
-└── Profit Sharing System
-
-📊 Reporting
-Daily → Weekly → Monthly → Annual Reports
+🔄 Alur Stok
+Input → Penggunaan → Audit → Rekonsiliasi → Laporan
 ```
 
-### 👥 **HR System**
+### 💰 **Sistem Keuangan**
 ```
-👥 Human Resources
-├── Employee Database
-├── Attendance Tracking
-├── Shift Scheduling
-├── Payroll Processing
-└── Performance Analytics
+💰 Manajemen Keuangan
+├── Pelacakan Pendapatan (Pendapatan Harian)
+├── Manajemen Pengeluaran (Kontrol Biaya)
+├── Analisis Laba Rugi
+├── Pelacakan Investasi Modal
+└── Sistem Bagi Hasil
+
+📊 Pelaporan
+Harian → Mingguan → Bulanan → Tahunan
+```
+
+### 👥 **Sistem HR**
+```
+👥 Sumber Daya Manusia
+├── Database Karyawan
+├── Pelacakan Kehadiran
+├── Penjadwalan Shift
+├── Proses Payroll
+└── Analitik Performa
 
 📅 Workflow
-Hiring → Onboarding → Daily Operations → Payroll → Analytics
+Rekrutmen → Onboarding → Operasional Harian → Payroll → Analitik
 ```
 
 ---
 
-## 🔧 Development
+## 🔧 Pengembangan
 
-### 🏗️ **Project Structure**
+### 🏗️ **Struktur Proyek**
 ```
 nusantarafunds/
 ├── app/
@@ -336,25 +336,25 @@ nusantarafunds/
 
 ### 🧪 **Testing**
 ```bash
-# Run all tests
+# Jalankan semua tes
 php artisan test
 
-# Run specific test
+# Jalankan tes spesifik
 php artisan test --filter InventoryTest
 
-# Generate coverage report
+# Generate laporan coverage
 php artisan test --coverage
 ```
 
-### 📝 **Code Standards**
-- **PHP**: PSR-12 coding standards
-- **JavaScript**: ESLint configuration
-- **CSS**: BEM methodology
+### 📝 **Standar Kode**
+- **PHP**: Standar coding PSR-12
+- **JavaScript**: Konfigurasi ESLint
+- **CSS**: Metodologi BEM
 - **Git**: Conventional commits
 
 ### 🔄 **Deployment**
 ```bash
-# Production deployment
+# Deployment production
 git pull origin main
 composer install --no-dev --optimize-autoloader
 php artisan config:cache
@@ -370,100 +370,87 @@ npm run build
 ## 📱 Screenshots
 
 ### 🏠 **Dashboard**
-*(Coming Soon)*
+*(Segera Hadir)*
 
-### 📦 **Inventory Management**
-*(Coming Soon)*
+### 📦 **Manajemen Inventaris**
+*(Segera Hadir)*
 
-### 💰 **Financial Reports**
-*(Coming Soon)*
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these steps:
-
-### 🔄 **Development Workflow**
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/amazing-feature`
-3. **Commit** your changes: `git commit -m 'feat: add amazing feature'`
-4. **Push** to the branch: `git push origin feature/amazing-feature`
-5. **Open** a Pull Request
-
-### 📝 **Guidelines**
-- Follow PSR-12 coding standards
-- Write tests for new features
-- Update documentation
-- Use conventional commit messages
-- Ensure all tests pass
-
-### 🐛 **Bug Reports**
-- Use the issue tracker
-- Provide detailed reproduction steps
-- Include environment details
-- Add relevant screenshots
+### 💰 **Laporan Keuangan**
+*(Segera Hadir)*
 
 ---
 
-## 📄 License
+## 🤝 Kontribusi
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+Kami menyambut kontribusi! Silakan ikuti langkah-langkah berikut:
 
-### 📜 **Copyright Notice**
-```
-Copyright (c) 2024 Dimas Adji Pratama
+### 🔄 **Workflow Pengembangan**
+1. **Fork** repository
+2. **Buat** branch fitur: `git checkout -b feature/amazing-feature`
+3. **Commit** perubahan Anda: `git commit -m 'feat: add amazing feature'`
+4. **Push** ke branch: `git push origin feature/amazing-feature`
+5. **Buka** Pull Request
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-...
-```
+### 📝 **Pedoman**
+- Ikuti standar coding PSR-12
+- Tulis tes untuk fitur baru
+- Update dokumentasi
+- Gunakan pesan commit konvensional
+- Pastikan semua tes lulus
+
+### 🐛 **Laporan Bug**
+- Gunakan issue tracker
+- Berikan langkah reproduksi detail
+- Sertakan detail environment
+- Tambahkan screenshot relevan
 
 ---
 
-## 🙏 Acknowledgments
+## 📄 Lisensi
 
-### 🎯 **Special Thanks**
-- **Laravel Team** - Excellent PHP framework
-- **Bootstrap Team** - Beautiful UI components
-- **Font Awesome** - Amazing icon library
-- **Indonesian Restaurant Community** - For inspiration and feedback
+Proyek ini dilisensikan di bawah **MIT License** - lihat file [LICENSE](LICENSE) untuk detail.
 
-### 🤝 **Contributors**
+---
+
+## � Ucapan Terima Kasih
+
+### 🎯 **Terima Kasih Khusus**
+- **Tim Laravel** - Framework PHP yang excellent
+- **Tim Bootstrap** - Komponen UI yang beautiful
+- **Font Awesome** - Library icon yang amazing
+- **Komunitas Restoran Indonesia** - Untuk inspirasi dan feedback
+
+### 🤝 **Kontributor**
 - **Dimas Adji Pratama** - Lead Developer
-- **Restaurant Owners** - Beta testers and feedback providers
+- **Pemilik Restoran** - Beta testers dan feedback providers
 
-### 📚 **Resources**
-- [Laravel Documentation](https://laravel.com/docs)
-- [Bootstrap Documentation](https://getbootstrap.com/docs)
-- [MySQL Documentation](https://dev.mysql.com/doc/)
+### 📚 **Sumber Daya**
+- [Dokumentasi Laravel](https://laravel.com/docs)
+- [Dokumentasi Bootstrap](https://getbootstrap.com/docs)
+- [Dokumentasi MySQL](https://dev.mysql.com/doc/)
 
 ---
 
-## 📞 Contact
+## 📞 Kontak
 
-### 📧 **Get in Touch**
+### 📧 **Hubungi Kami**
 - **Email**: dimas.adji@example.com
 - **GitHub**: [@Dimas-Adji](https://github.com/Dimas-Adji)
 - **LinkedIn**: [Dimas Adji Pratama](https://linkedin.com/in/dimas-adji)
 
-### 💬 **Support**
-- 📋 [Documentation](https://github.com/Dimas-Adji/NusantaraFunds/wiki)
+### 💬 **Dukungan**
+- 📋 [Dokumentasi](https://github.com/Dimas-Adji/NusantaraFunds/wiki)
 - 🐛 [Issue Tracker](https://github.com/Dimas-Adji/NusantaraFunds/issues)
-- 💬 [Discussions](https://github.com/Dimas-Adji/NusantaraFunds/discussions)
+- 💬 [Diskusi](https://github.com/Dimas-Adji/NusantaraFunds/discussions)
 
 ---
 
 <div align="center">
 
-**⭐ Star this project if you find it helpful!**
+**⭐ Bintangi proyek ini jika Anda merasa ini membantu!**
 
-Made with ❤️ for Indonesian Restaurants
+Dibuat dengan ❤️ untuk Restoran Indonesia
 
-[![Back to top](https://img.shields.io/badge/Back%20to%20Top-↑-blue?style=flat-square)](#nusantarafunds)
+[![Kembali ke atas](https://img.shields.io/badge/Kembali%20ke%20Atas-↑-blue?style=flat-square)](#nusantarafunds)
 
 </div>

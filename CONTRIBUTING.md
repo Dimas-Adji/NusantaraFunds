@@ -1,85 +1,85 @@
-# 🤝 Contributing to NusantaraFunds
+# 🤝 Berkontribusi ke NusantaraFunds
 
-Thank you for your interest in contributing to **NusantaraFunds**! This document provides guidelines and information for contributors.
+Terima kasih atas minat Anda untuk berkontribusi ke **NusantaraFunds**! Dokumen ini memberikan panduan dan informasi untuk para kontributor.
 
-## 📋 Table of Contents
+## 📋 Daftar Isi
 
-- [🎯 How to Contribute](#-how-to-contribute)
-- [🛠️ Development Setup](#️-development-setup)
-- [📝 Coding Standards](#-coding-standards)
-- [🧪 Testing Guidelines](#-testing-guidelines)
-- [📦 Pull Request Process](#-pull-request-process)
-- [🐛 Bug Reports](#-bug-reports)
-- [💡 Feature Requests](#-feature-requests)
-- [📖 Documentation](#-documentation)
-- [🏷️ Release Process](#️-release-process)
-
----
-
-## 🎯 How to Contribute
-
-### 🚀 **Ways to Contribute**
-
-1. **🐛 Report Bugs** - Help us identify and fix issues
-2. **💡 Suggest Features** - Share ideas for improvements
-3. **📝 Improve Documentation** - Make the project easier to understand
-4. **🧪 Write Tests** - Help improve code quality and reliability
-5. **💻 Submit Code** - Fix bugs or implement new features
-6. **🎨 Design & UI** - Improve user experience and interface
-7. **🌐 Translation** - Help with localization
-8. **📢 Promote** - Share the project with others
-
-### 👥 **Who Can Contribute**
-
-- **Developers** - Frontend, backend, full-stack
-- **Designers** - UI/UX, graphics, branding
-- **Testers** - Quality assurance and bug hunting
-- **Writers** - Documentation, tutorials, blog posts
-- **Translators** - Localization and internationalization
-- **Users** - Feedback, suggestions, bug reports
+- [🎯 Cara Berkontribusi](#-cara-berkontribusi)
+- [🛠️ Setup Pengembangan](#️-setup-pengembangan)
+- [📝 Standar Kode](#-standar-kode)
+- [🧪 Panduan Testing](#-panduan-testing)
+- [📦 Proses Pull Request](#-proses-pull-request)
+- [🐛 Laporan Bug](#-laporan-bug)
+- [💡 Permintaan Fitur](#-permintaan-fitur)
+- [📖 Dokumentasi](#-dokumentasi)
+- [🏷️ Proses Rilis](#️-proses-rilis)
 
 ---
 
-## 🛠️ Development Setup
+## 🎯 Cara Berkontribusi
 
-### 📋 **Prerequisites**
+### 🚀 **Cara Berkontribusi**
 
-- **PHP 8.3+** with required extensions
-- **MySQL 8.0+** or **MariaDB 10.3+**
+1. **🐛 Laporkan Bug** - Bantu kami identifikasi dan perbaiki masalah
+2. **💡 Sarankan Fitur** - Bagikan ide untuk peningkatan
+3. **📝 Perbaiki Dokumentasi** - Buat proyek lebih mudah dipahami
+4. **🧪 Tulis Tes** - Bantu tingkatkan kualitas dan keandalan kode
+5. **💻 Kirim Kode** - Perbaiki bug atau implementasikan fitur baru
+6. **🎨 Desain & UI** - Tingkatkan pengalaman pengguna dan antarmuka
+7. **🌐 Terjemahan** - Bantu dengan lokalisasi
+8. **📢 Promosikan** - Bagikan proyek ke orang lain
+
+### 👥 **Siapa yang Bisa Berkontribusi**
+
+- **Pengembang** - Frontend, backend, full-stack
+- **Desainer** - UI/UX, grafik, branding
+- **Tester** - Quality assurance dan bug hunting
+- **Penulis** - Dokumentasi, tutorial, blog post
+- **Penerjemah** - Lokalisasi dan internasionalisasi
+- **Pengguna** - Feedback, saran, laporan bug
+
+---
+
+## 🛠️ Setup Pengembangan
+
+### 📋 **Prasyarat**
+
+- **PHP 8.3+** dengan ekstensi yang dibutuhkan
+- **MySQL 8.0+** atau **MariaDB 10.3+**
 - **Composer 2.0+**
-- **Node.js 16+** and **npm**
-- **Git** for version control
-- **VS Code** (recommended) with Laravel extensions
+- **Node.js 16+** dan **npm**
+- **Git** untuk version control
+- **VS Code** (direkomendasikan) dengan ekstensi Laravel
 
 ### 🚀 **Quick Setup**
 
 ```bash
-# 1. Fork the repository
-# Click "Fork" on GitHub, then clone your fork
+# 1. Fork repository
+# Klik "Fork" di GitHub, lalu clone fork Anda
 
-# 2. Clone your fork
+# 2. Clone fork Anda
 git clone https://github.com/YOUR_USERNAME/NusantaraFunds.git
 cd NusantaraFunds
 
-# 3. Add upstream remote
+# 3. Tambahkan remote upstream
 git remote add upstream https://github.com/Dimas-Adji/NusantaraFunds.git
 
 # 4. Install dependencies
 composer install
 npm install
 
-# 5. Environment setup
+# 5. Setup environment
 cp .env.example .env
 php artisan key:generate
 
-# 6. Configure database
-# Edit .env with your database credentials
+# 6. Konfigurasi database
+# Edit .env dengan kredensial database Anda
 
 # 7. Setup database
 php artisan migrate
 php artisan db:seed
 
-# 8. Link storage and compile assets
+# 8. Link storage dan compile assets
 php artisan storage:link
 npm run build
 
@@ -87,46 +87,13 @@ npm run build
 php artisan serve
 ```
 
-### 🔧 **IDE Configuration**
-
-#### **VS Code Extensions (Recommended)**
-```json
-{
-  "recommendations": [
-    "onecentlin.laravel5-snippets",
-    "ambar.laravel-extension-pack",
-    "bmewburn.vscode-intelephense-client",
-    "formulahendry.auto-rename-tag",
-    "bradlc.vscode-tailwindcss",
-    "esbenp.prettier-vscode"
-  ]
-}
-```
-
-#### **VS Code Settings**
-```json
-{
-  "php.suggest.basic": false,
-  "intelephense.environment.phpVersion": "8.3",
-  "intelephense.environment.phpFiles": [
-    "artisan",
-    "*.php",
-    "*.phtml",
-    "*.blade.php"
-  ],
-  "files.associations": {
-    "*.blade.php": "blade"
-  }
-}
-```
-
 ---
 
-## 📝 Coding Standards
+## 📝 Standar Kode
 
-### 🐘 **PHP Standards**
+### 🐘 **Standar PHP**
 
-Follow **PSR-12** coding standards:
+Ikuti **PSR-12** coding standards:
 
 ```php
 <?php
@@ -177,93 +144,9 @@ class BahanBakuController extends Controller
 }
 ```
 
-### 🎨 **JavaScript Standards**
+### 📝 **Konvensi Penamaan**
 
-```javascript
-// Use modern ES6+ syntax
-class StockValidator {
-    constructor(element) {
-        this.element = element;
-        this.init();
-    }
-
-    init() {
-        this.element.addEventListener('input', this.handleInput.bind(this));
-    }
-
-    handleInput(event) {
-        const value = parseFloat(event.target.value) || 0;
-        const maxStock = parseFloat(event.target.dataset.maxStock) || 0;
-
-        if (value > maxStock) {
-            this.showError('Jumlah melebihi stok tersedia');
-            return false;
-        }
-
-        this.clearError();
-        return true;
-    }
-
-    showError(message) {
-        // Implementation
-    }
-
-    clearError() {
-        // Implementation
-    }
-}
-
-// Initialize
-document.addEventListener('DOMContentLoaded', () => {
-    new StockValidator(document.querySelector('.stock-input'));
-});
-```
-
-### 🎨 **CSS/Blade Standards**
-
-```php
-{{-- Use semantic HTML5 --}}
-<section class="inventory-management">
-    <header class="section-header">
-        <h2 class="section-title">Stok Bahan Baku</h2>
-        <div class="section-actions">
-            <a href="{{ route('manajer.bahan-baku.create') }}" 
-               class="btn btn-primary">
-                <i class="fas fa-plus me-1"></i>Tambah Bahan
-            </a>
-        </div>
-    </header>
-
-    <main class="section-content">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Nama Bahan</th>
-                        <th class="text-end">Stok</th>
-                        <th class="text-center">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($bahanList as $bahan)
-                        <tr>
-                            <td>{{ $bahan->nama_bahan }}</td>
-                            <td class="text-end">{{ $bahan->stok }}</td>
-                            <td class="text-center">
-                                <!-- Actions -->
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-    </main>
-</section>
-```
-
-### 📝 **Naming Conventions**
-
-| Type | Convention | Example |
+| Tipe | Konvensi | Contoh |
 |------|------------|---------|
 | **Classes** | PascalCase | `BahanBakuController`, `StockValidator` |
 | **Methods** | camelCase | `getStockByDate()`, `calculateProfit()` |
@@ -274,42 +157,11 @@ document.addEventListener('DOMContentLoaded', () => {
 | **Routes** | kebab-case | `/stok-harian`, `/profit-sharing` |
 | **Views** | kebab-case | `stok-harian.index`, `profit-sharing.create` |
 
-### 📦 **File Organization**
-
-```
-app/
-├── Http/Controllers/
-│   ├── Manajer/
-│   │   ├── BahanBaku/
-│   │   │   ├── BahanBakuController.php
-│   │   │   ├── StokHarian/
-│   │   │   └── PemakaianBahan/
-│   │   └── Keuangan/
-│   └── Middleware/
-├── Models/
-│   ├── BahanBaku.php
-│   ├── StokHarian.php
-│   └── User.php
-└── Providers/
-
-resources/
-├── views/
-│   ├── manajer/
-│   │   ├── bahan-baku/
-│   │   │   ├── index.blade.php
-│   │   │   └── partials/
-│   │   └── layouts/
-├── css/
-│   └── manajer/
-└── js/
-    └── components/
-```
-
 ---
 
-## 🧪 Testing Guidelines
+## 🧪 Panduan Testing
 
-### 📋 **Test Structure**
+### 📋 **Struktur Tes**
 
 ```php
 <?php
@@ -337,7 +189,7 @@ class BahanBakuTest extends TestCase
     }
 
     /** @test */
-    public function manager_can_view_bahan_baku_list()
+    public function manager_bisa_melihat_daftar_bahan_baku()
     {
         $bahan = BahanBaku::factory()->create();
 
@@ -350,7 +202,7 @@ class BahanBakuTest extends TestCase
     }
 
     /** @test */
-    public function manager_can_create_new_bahan_baku()
+    public function manager_bisa_membuat_bahan_baku_baru()
     {
         $data = [
             'nama_bahan' => 'Bawang Merah',
@@ -365,174 +217,127 @@ class BahanBakuTest extends TestCase
         $response->assertRedirect(route('manajer.bahan-baku.index'));
         $this->assertDatabaseHas('bahan_baku', $data);
     }
-
-    /** @test */
-    public function cannot_create_bahan_baku_with_invalid_data()
-    {
-        $data = [
-            'nama_bahan' => '', // Invalid: empty
-            'satuan' => 'kg',
-            'stok' => -5, // Invalid: negative
-        ];
-
-        $response = $this
-            ->actingAs($this->manager)
-            ->post(route('manajer.bahan-baku.store'), $data);
-
-        $response->assertSessionHasErrors(['nama_bahan', 'stok']);
-    }
 }
 ```
 
-### 🧪 **Running Tests**
+### 🧪 **Menjalankan Tes**
 
 ```bash
-# Run all tests
+# Jalankan semua tes
 php artisan test
 
-# Run specific test file
+# Jalankan file tes spesifik
 php artisan test tests/Feature/Manajer/BahanBaku/BahanBakuTest.php
 
-# Run with coverage
+# Jalankan dengan coverage
 php artisan test --coverage
 
-# Run specific test method
-php artisan test --filter test_manager_can_view_bahan_baku_list
-
-# Generate code coverage report
-php artisan test --coverage --min=80
+# Jalankan method tes spesifik
+php artisan test --filter test_manager_bisa_melihat_daftar_bahan_baku
 ```
-
-### 📊 **Test Coverage Goals**
-
-- **Feature Tests**: 80%+ coverage for business logic
-- **Unit Tests**: 90%+ coverage for models and utilities
-- **Browser Tests**: Critical user workflows
-- **API Tests**: All endpoints with various scenarios
 
 ---
 
-## 📦 Pull Request Process
+## 📦 Proses Pull Request
 
-### 🔄 **Before Submitting**
+### 🔄 **Sebelum Submit**
 
-1. **📋 Create Issue** (if applicable)
-   - Discuss major changes in an issue first
-   - Get feedback on approach and design
-
-2. **🌿 Create Branch**
+1. **🌿 Buat Branch**
    ```bash
    git checkout -b feature/amazing-feature
-   # or
+   # atau
    git checkout -b fix/critical-bug
    ```
 
-3. **🧪 Write Tests**
-   - Add tests for new functionality
-   - Ensure all tests pass
-   - Maintain or improve code coverage
+2. **🧪 Tulis Tes**
+   - Tambahkan tes untuk fungsionalitas baru
+   - Pastikan semua tes lulus
+   - Pertahankan atau tingkatkan code coverage
 
-4. **📝 Update Documentation**
-   - Update README.md if needed
-   - Add inline code comments
+3. **📝 Update Dokumentasi**
+   - Update README.md jika diperlukan
+   - Tambahkan komentar kode inline
    - Update CHANGELOG.md
 
-5. **🔧 Code Quality**
-   - Run `php artisan test`
-   - Check code style with `php-cs-fixer`
-   - Ensure no security vulnerabilities
+4. **🔧 Kualitas Kode**
+   - Jalankan `php artisan test`
+   - Periksa gaya kode dengan `php-cs-fixer`
+   - Pastikan tidak ada vulnerability keamanan
 
-### 📤 **Submitting PR**
+### 📤 **Submit PR**
 
-1. **🔄 Sync with Upstream**
+1. **🔄 Sync dengan Upstream**
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
 
-2. **📤 Push to Fork**
+2. **📤 Push ke Fork**
    ```bash
    git push origin feature/amazing-feature
    ```
 
-3. **📝 Create Pull Request**
-   - Use descriptive title
-   - Fill out PR template completely
-   - Link related issues
-   - Add screenshots for UI changes
+3. **📝 Buat Pull Request**
+   - Gunakan judul yang deskriptif
+   - Isi template PR lengkap
+   - Link issue terkait
+   - Tambahkan screenshot untuk perubahan UI
 
-### 📋 **PR Template**
+### 📋 **Template PR**
 
 ```markdown
-## 📝 Description
-Brief description of changes and motivation.
+## 📝 Deskripsi
+Deskripsi singkat perubahan dan motivasi.
 
-## 🎯 Type of Change
-- [ ] 🐛 Bug fix
-- [ ] ✨ New feature
-- [ ] 💄 UI/UX improvement
-- [ ] 📝 Documentation update
+## 🎯 Tipe Perubahan
+- [ ] 🐛 Perbaikan bug
+- [ ] ✨ Fitur baru
+- [ ] 💄 Peningkatan UI/UX
+- [ ] 📝 Update dokumentasi
 - [ ] 🔧 Refactoring
-- [ ] ⚡ Performance improvement
+- [ ] ⚡ Peningkatan performa
 
 ## 🧪 Testing
-- [ ] All tests pass
-- [ ] Added new tests
-- [ ] Manual testing completed
+- [ ] Semua tes lulus
+- [ ] Tes baru ditambahkan
+- [ ] Testing manual selesai
 
-## 📸 Screenshots (if applicable)
-Add screenshots for UI changes.
+## 📸 Screenshots (jika applicable)
+Tambahkan screenshot untuk perubahan UI.
 
 ## 📋 Checklist
-- [ ] Code follows project style guidelines
-- [ ] Self-review completed
-- [ ] Documentation updated
-- [ ] No breaking changes
-- [ ] Tests added/updated
-- [ ] CHANGELOG.md updated
+- [ ] Kode mengikuti standar proyek
+- [ ] Self-review selesai
+- [ ] Dokumentasi diupdate
+- [ ] Tidak ada breaking changes
+- [ ] Tes ditambahkan/diupdate
+- [ ] CHANGELOG.md diupdate
 ```
-
-### 🔍 **Review Process**
-
-1. **Automated Checks**
-   - CI/CD pipeline tests
-   - Code quality analysis
-   - Security vulnerability scan
-
-2. **Manual Review**
-   - Code review by maintainers
-   - Architecture discussion
-   - Performance impact assessment
-
-3. **Approval Requirements**
-   - At least one maintainer approval
-   - All automated checks pass
-   - No merge conflicts
 
 ---
 
-## 🐛 Bug Reports
+## 🐛 Laporan Bug
 
-### 📝 **Bug Report Template**
+### 📝 **Template Laporan Bug**
 
 ```markdown
-## 🐛 Bug Description
-Clear and concise description of the bug.
+## 🐛 Deskripsi Bug
+Deskripsi yang jelas dan ringkas tentang bug.
 
-## 🔄 Steps to Reproduce
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## 🔄 Langkah Reproduksi
+1. Pergi ke '...'
+2. Klik pada '....'
+3. Scroll ke '....'
+4. Lihat error
 
-## 🎯 Expected Behavior
-What you expected to happen.
+## 🎯 Perilaku yang Diharapkan
+Apa yang Anda harapkan terjadi.
 
-## 📱 Actual Behavior
-What actually happened.
+## 📱 Perilaku Aktual
+Apa yang sebenarnya terjadi.
 
 ## 📸 Screenshots
-Add screenshots to help explain the problem.
+Tambahkan screenshot untuk membantu menjelaskan masalah.
 
 ## 🌍 Environment
 - **OS**: [e.g. Windows 10, macOS 12.0]
@@ -541,214 +346,123 @@ Add screenshots to help explain the problem.
 - **Laravel Version**: [e.g. 9.x]
 - **Database**: [e.g. MySQL 8.0]
 
-## 📋 Additional Context
-Add any other context about the problem here.
+## 📋 Konteks Tambahan
+Tambahkan konteks lain tentang masalah ini.
 ```
-
-### 🔍 **Debugging Tips**
-
-1. **📋 Check Logs**
-   ```bash
-   tail -f storage/logs/laravel.log
-   ```
-
-2. **🧪 Local Testing**
-   - Reproduce in fresh environment
-   - Test with different data sets
-   - Check browser console for errors
-
-3. **📊 Performance**
-   - Use Laravel Debugbar
-   - Check query performance
-   - Profile memory usage
 
 ---
 
-## 💡 Feature Requests
+## 💡 Permintaan Fitur
 
-### 📝 **Feature Request Template**
+### 📝 **Template Permintaan Fitur**
 
 ```markdown
-## 🎯 Feature Description
-Clear and concise description of the feature.
+## 🎯 Deskripsi Fitur
+Deskripsi yang jelas dan ringkas tentang fitur.
 
-## 🤔 Motivation
-Why is this feature needed? What problem does it solve?
+## 🤔 Motivasi
+Mengapa fitur ini dibutuhkan? Masalah apa yang diselesaikan?
 
-## 💡 Proposed Solution
-Detailed description of the proposed solution.
+## 💡 Solusi yang Diusulkan
+Deskripsi detail dari solusi yang diusulkan.
 
-## 🎨 UI/UX Mockups
-Add wireframes or mockups if applicable.
+## 🎨 Mockups UI/UX
+Tambahkan wireframes atau mockups jika applicable.
 
-## 🔄 Alternatives Considered
-What other approaches did you consider?
+## 🔄 Alternatif yang Dipertimbangkan
+Pendekatan lain apa yang Anda pertimbangkan?
 
-## 📋 Additional Context
-Add any other context about the feature here.
-```
-
-### 🎯 **Feature Categories**
-
-- **🏢 Core Features**: Essential business logic
-- **🎨 UI/UX**: User interface improvements
-- **⚡ Performance**: Speed and optimization
-- **🔒 Security**: Safety and protection
-- **📊 Analytics**: Reporting and insights
-- **🔌 Integrations**: Third-party services
-
----
-
-## 📖 Documentation
-
-### 📝 **Types of Documentation**
-
-1. **📋 README.md** - Project overview and quick start
-2. **📚 API Documentation** - Endpoint descriptions
-3. **📖 User Guide** - How-to instructions
-4. **🔧 Developer Guide** - Technical documentation
-5. **📊 Architecture Docs** - System design
-6. **🔄 Deployment Guide** - Production setup
-
-### 📝 **Writing Guidelines**
-
-- **🎯 Clear and Concise** - Use simple language
-- **📸 Visual Aids** - Add screenshots and diagrams
-- **🔄 Keep Updated** - Update docs with code changes
-- **📋 Examples** - Provide code examples
-- **🔗 Links** - Cross-reference related topics
-
-### 📝 **Markdown Style**
-
-```markdown
-# 📖 Documentation Title
-
-Brief introduction.
-
-## 🎯 Section Title
-Content with **bold** and *italic* text.
-
-### 📋 Subsection
-- **Item 1**: Description
-- **Item 2**: Description
-
-```php
-// Code example
-$example = 'code block';
-```
-
-> 💡 **Tip**: Helpful information
-
-⚠️ **Warning**: Important notice
+## 📋 Konteks Tambahan
+Tambahkan konteks lain tentang fitur ini.
 ```
 
 ---
 
-## 🏷️ Release Process
+## 📖 Dokumentasi
 
-### 📋 **Pre-Release Checklist**
+### 📝 **Jenis Dokumentasi**
+
+1. **📋 README.md** - Overview proyek dan quick start
+2. **📚 Dokumentasi API** - Deskripsi endpoint
+3. **📖 Panduan Pengguna** - Instruksi cara penggunaan
+4. **🔧 Panduan Pengembang** - Dokumentasi teknis
+5. **📊 Dokumentasi Arsitektur** - Desain sistem
+6. **🔄 Panduan Deployment** - Setup produksi
+
+### 📝 **Pedoman Penulisan**
+
+- **🎯 Jelas dan Ringkas** - Gunakan bahasa sederhana
+- **📸 Bantuan Visual** - Tambahkan screenshot dan diagram
+- **🔄 Tetap Update** - Update docs dengan perubahan kode
+- **📋 Contoh** - Sediakan contoh kode
+- **🔗 Link** - Cross-reference topik terkait
+
+---
+
+## 🏷️ Proses Rilis
+
+### 📋 **Checklist Pra-Rilis**
 
 1. **🧪 Testing**
-   - [ ] All tests pass
-   - [ ] Manual testing completed
-   - [ ] Performance testing done
+   - [ ] Semua tes lulus
+   - [ ] Testing manual selesai
+   - [ ] Testing performa selesai
 
-2. **📝 Documentation**
-   - [ ] README.md updated
-   - [ ] CHANGELOG.md updated
-   - [ ] API docs updated
+2. **📝 Dokumentasi**
+   - [ ] README.md diupdate
+   - [ ] CHANGELOG.md diupdate
+   - [ ] Dokumentasi API diupdate
 
-3. **🔧 Code Quality**
-   - [ ] Code review completed
-   - [ ] Security audit passed
-   - [ ] Performance optimized
+3. **🔧 Kualitas Kode**
+   - [ ] Review kode selesai
+   - [ ] Audit keamanan lulus
+   - [ ] Performa dioptimasi
 
-4. **📦 Preparation**
-   - [ ] Version bumped
-   - [ ] Tag created
-   - [ ] Release notes written
-
-### 🚀 **Release Steps**
+### 🚀 **Langkah Rilis**
 
 ```bash
-# 1. Update version
-# Update composer.json and other version files
+# 1. Update versi
+# Update composer.json dan file versi lainnya
 
 # 2. Update changelog
-# Add new entries to CHANGELOG.md
+# Tambahkan entri baru ke CHANGELOG.md
 
-# 3. Commit changes
+# 3. Commit perubahan
 git add .
 git commit -m "chore: prepare for v1.0.0 release"
 
-# 4. Create tag
+# 4. Buat tag
 git tag v1.0.0
 
-# 5. Push to main
+# 5. Push ke main
 git push origin main
 git push origin v1.0.0
 
-# 6. Create GitHub release
-# Go to GitHub releases page and create release with notes
-```
-
-### 📝 **Release Notes Template**
-
-```markdown
-## 🎉 Version 1.0.0
-
-### ✨ New Features
-- Feature 1 description
-- Feature 2 description
-
-### 🐛 Bug Fixes
-- Bug fix 1 description
-- Bug fix 2 description
-
-### 🔧 Improvements
-- Performance improvement 1
-- Code quality improvement 2
-
-### ⚠️ Breaking Changes
-- Breaking change description
-- Migration instructions
-
-### 📦 Installation
-Updated installation instructions if needed.
-
-### 🔄 Upgrade
-Instructions for upgrading from previous version.
+# 6. Buat GitHub release
+# Pergi ke halaman GitHub releases dan buat release dengan notes
 ```
 
 ---
 
-## 🤝 Community Guidelines
+## 🤝 Pedoman Komunitas
 
-### 🎯 **Code of Conduct**
+### 🎯 **Kode Etik**
 
-1. **🤝 Be Respectful** - Treat everyone with respect
-2. **🎯 Be Constructive** - Provide helpful feedback
-3. **📋 Be Inclusive** - Welcome all contributions
-4. **🔍 Be Patient** - Help others learn and grow
-5. **📝 Be Professional** - Maintain professional communication
+1. **🤝 Hormat** - Perlakukan semua orang dengan hormat
+2. **🎯 Konstruktif** - Berikan feedback yang membantu
+3. **📋 Inklusif** - Sambut semua kontribusi
+4. **🔍 Sabar** - Bantu orang lain belajar dan tumbuh
+5. **📝 Profesional** - Pertahankan komunikasi profesional
 
-### 🎯 **Getting Help**
+### 🎯 **Mendapatkan Bantuan**
 
-- **📋 Issues**: Use GitHub issues for bugs and features
-- **💬 Discussions**: Use GitHub Discussions for questions
-- **📧 Email**: Contact maintainers directly for sensitive issues
-- **💬 Discord**: Join community discussions (if available)
-
-### 🎯 **Recognition**
-
-- **🌟 Contributors**: All contributors are recognized in README
-- **🏆 Top Contributors**: Special recognition for significant contributions
-- **📝 Release Notes**: Contributors mentioned in release notes
-- **🎖️ Badges**: Earn badges for different types of contributions
+- **📋 Issues**: Gunakan GitHub issues untuk bug dan fitur
+- **💬 Discussions**: Gunakan GitHub Discussions untuk pertanyaan
+- **📧 Email**: Hubungi maintainers langsung untuk issue sensitif
 
 ---
 
-## 📞 Contact
+## 📞 Kontak
 
 ### 📧 **Maintainers**
 
@@ -756,20 +470,20 @@ Instructions for upgrading from previous version.
   - Email: dimas.adji@example.com
   - GitHub: [@Dimas-Adji](https://github.com/Dimas-Adji)
 
-### 📋 **Community Channels**
+### 📋 **Channel Komunitas**
 
-- **🐛 Issues**: [Report bugs](https://github.com/Dimas-Adji/NusantaraFunds/issues)
-- **💬 Discussions**: [Join discussions](https://github.com/Dimas-Adji/NusantaraFunds/discussions)
-- **📖 Wiki**: [Documentation](https://github.com/Dimas-Adji/NusantaraFunds/wiki)
-
----
-
-## 🙏 Thank You
-
-Thank you for contributing to **NusantaraFunds**! Your contributions help make this project better for everyone.
-
-**⭐ Star this project** if you find it helpful!
+- **🐛 Issues**: [Laporkan bug](https://github.com/Dimas-Adji/NusantaraFunds/issues)
+- **💬 Discussions**: [Bergabung diskusi](https://github.com/Dimas-Adji/NusantaraFunds/discussions)
+- **📖 Wiki**: [Dokumentasi](https://github.com/Dimas-Adji/NusantaraFunds/wiki)
 
 ---
 
-*This document is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.*
+## 🙏 Terima Kasih
+
+Terima kasih telah berkontribusi ke **NusantaraFunds**! Kontribusi Anda membantu membuat proyek ini lebih baik untuk semua orang.
+
+**⭐ Bintangi proyek ini** jika Anda merasa ini membantu!
+
+---
+
+*Dokumen ini dilisensikan di bawah MIT License - lihat file [LICENSE](LICENSE) untuk detail.*
