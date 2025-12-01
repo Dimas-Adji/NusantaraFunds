@@ -95,6 +95,41 @@ class TransaksiStoreController extends Controller
                 ]);
         }
 
+        // Validasi stok tersedia
+        $insufficientStock = [];
+        foreach ($selectedMenu as $menuId => $qty) {
+            $menu = $menus->get($menuId);
+            if ($menu && $menu->stok < $qty) {
+                $insufficientStock[] = [
+                    'nama' => $menu->nama_menu,
+                    'tersedia' => $menu->stok,
+                    'dibutuhkan' => $qty
+                ];
+            }
+        }
+
+        if (!empty($insufficientStock)) {
+            $errorMessage = 'Stok tidak mencukupi untuk beberapa menu:<br>';
+            foreach ($insufficientStock as $stock) {
+                $errorMessage .= "- {$stock['nama']}: tersedia {$stock['tersedia']}, dibutuhkan {$stock['dibutuhkan']}<br>";
+            }
+            
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'The given data was invalid.',
+                    'errors' => [
+                        'menu' => [$errorMessage],
+                    ],
+                ], 422);
+            }
+
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'menu' => $errorMessage,
+                ]);
+        }
+
         $user = $request->user();
 
         $transaksi = DB::transaction(function () use ($data, $selectedMenu, $menus, $user, $bayarTunai) {
@@ -200,6 +235,12 @@ class TransaksiStoreController extends Controller
                 $detail->subtotal = $subtotal;
                 $detail->diskon_menu = $diskonMenuNominal;
                 $detail->save();
+
+                // Kurangi stok menu secara real-time
+                $menuForUpdate = Menu::lockForUpdate()->find($menuId);
+                if ($menuForUpdate) {
+                    $menuForUpdate->decrement('stok', $qty);
+                }
             }
 
             return $transaksi;

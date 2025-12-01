@@ -314,7 +314,7 @@
                                     <i class="fas fa-save me-2"></i> Simpan Rekap &amp; Pembagian Laba
                                 </button>
                             </form>
-                            <a href="{{ route('manajer.laporan-keuangan') }}" class="btn btn-outline-secondary ms-2 px-4">
+                            <a href="{{ route('manajer.laporan-keuangan.index') }}" class="btn btn-outline-secondary ms-2 px-4">
                                 <i class="fas fa-arrow-left me-2"></i> Kembali ke Laporan Keuangan
                             </a>
                             <p class="small text-muted mt-2 mb-0">
